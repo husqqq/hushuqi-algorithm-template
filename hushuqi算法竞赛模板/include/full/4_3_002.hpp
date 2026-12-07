@@ -4,7 +4,6 @@
 using namespace std;
 #define int long long
 
-
 vector<int> saNaive(const vector<int> &s)
 {
     // s 是整数序列；返回按字典序排列的全部后缀起点。

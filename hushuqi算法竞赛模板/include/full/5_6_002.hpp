@@ -4,7 +4,7 @@
 using namespace std;
 #define int long long
 
-class BitHungarian
+struct BitHungarian
 {
     // nl、nr 是左右部点数，w 是存放 nr 位所需的 64 位块数。
     int nl, nr, w;
@@ -42,7 +42,6 @@ class BitHungarian
         return false;
     }
 
-  public:
     BitHungarian(int nl, int nr)
         : nl(nl), nr(nr), w((nr + 63) / 64), g(nl), ml(nl, -1), mr(nr, -1), vis(w)
     {

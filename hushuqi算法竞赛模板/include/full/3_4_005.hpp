@@ -4,7 +4,6 @@ using namespace std;
 
 template <int LOG = 30> struct Wavelet
 {
-    static_assert(1 <= LOG && LOG <= 62);
     // 逐位读取先转为 64 位，关闭整数宏且 LOG>31 时也不越位移位。
 
     // size 是序列长度，middle[bit] 是该层零段长度。
@@ -17,7 +16,7 @@ template <int LOG = 30> struct Wavelet
     // prefixSum[i] 是原序列前 i 项的值和；关闭整数宏后仍用 64 位。
     vector<long long> prefixSum;
 
-    explicit Wavelet(vector<int> values = {})
+    Wavelet(vector<int> values = {})
     {
         // values 是位于 [0,2^LOG) 的初始序列。
         init(move(values));
@@ -178,7 +177,6 @@ template <int LOG = 30> struct Wavelet
 
 template <int LOG = 30> struct KthWavelet
 {
-    static_assert(1 <= LOG && LOG <= 62);
     // 逐位读取先转为 64 位，关闭整数宏且 LOG>31 时也不越位移位。
 
     // size 是序列长度，middle[bit] 是该层零段长度；只保存第 k 小所需的计数。
@@ -187,7 +185,7 @@ template <int LOG = 30> struct KthWavelet
     // prefixOne[bit][i] 是该层前 i 位的一数。
     array<vector<int32_t>, LOG> prefixOne;
 
-    explicit KthWavelet(vector<int> values = {})
+    KthWavelet(vector<int> values = {})
     {
         // values 是位于 [0,2^LOG) 的初始序列。
         init(move(values));

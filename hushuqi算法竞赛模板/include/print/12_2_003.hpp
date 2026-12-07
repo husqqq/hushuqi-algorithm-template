@@ -9,8 +9,6 @@ template <class Acc = long long>
 Acc splitBoard(const vector<vector<int>> &a, int parts)
 {
     // a 是非空棋盘，parts 是块数；返回最小平方和。
-    static_assert(numeric_limits<Acc>::is_integer && numeric_limits<Acc>::is_signed &&
-                  sizeof(Acc) >= sizeof(long long));
     assert(!a.empty() && !a[0].empty()); // 调试检查，可删。
     int n = a.size();
     int m = a[0].size();

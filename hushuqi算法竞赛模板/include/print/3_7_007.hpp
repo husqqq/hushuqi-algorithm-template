@@ -37,7 +37,6 @@ template <class T, class F> struct AggDeque
         // x 是新元素；插入队尾并更新右栈聚合。
         r.push_back({x, r.empty() ? x : op(r.back().second, x)});
     }
-private:
     void rebuild(int k)
     {
         // k 是重建后放入队首侧的元素数；保持整个队列顺序不变。
@@ -63,7 +62,6 @@ private:
             pushBack(a[i]);
         }
     }
-public:
     void popFront()
     {
         // 当前队列须非空；删除队首元素，无返回值。

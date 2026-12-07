@@ -4,7 +4,7 @@
 using namespace std;
 #define int long long
 
-class EdgeDecomp
+struct EdgeDecomp
 {
     // original 是原树点数；扩展图中编号 >= original 的点都是零权虚点。
     int original;
@@ -84,8 +84,7 @@ class EdgeDecomp
         build(best[3], id);
     }
 
-  public:
-    explicit EdgeDecomp(const vector<vector<array<int, 2>>> &tree) : original(tree.size())
+    EdgeDecomp(const vector<vector<array<int, 2>>> &tree) : original(tree.size())
     {
         // tree[u] 的每项依次是邻点和边权；二叉化后建立边分治树。
         for (int i = 0; i < original; i++)

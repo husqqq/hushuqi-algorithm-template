@@ -15,7 +15,6 @@ template <class T> struct Line
 template <class T> array<T, 3> lineABC(const Line<T> &l)
 {
     // l 是由两个不同整数点确定的直线；返回规范化后的 {A,B,C}，满足 Ax+By+C=0。
-    static_assert(is_integral_v<T>, "lineABC requires integral coordinates");
     assert(l.a != l.b); // 调试检查，可删。
     T A = l.a.y - l.b.y;
     T B = l.b.x - l.a.x;

@@ -2,7 +2,7 @@
 
 #include "6_1_002.hpp"
 
-template <class T = long long> class TreeDiff
+template <class T = long long> struct TreeDiff
 {
     // n 是点数，root 是固定树根。
     int n, root;
@@ -24,7 +24,6 @@ template <class T = long long> class TreeDiff
         return value;
     }
 
-  public:
     TreeDiff(const vector<vector<int>> &g, int root = 0)
         : n(g.size()), root(root), lca(g, root), order(n), dv(n), edgeDelta(n)
     {

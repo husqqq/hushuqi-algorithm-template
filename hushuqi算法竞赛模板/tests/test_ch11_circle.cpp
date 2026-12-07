@@ -40,16 +40,16 @@ signed main()
     auto p2 = invert(*p, {{0, 0}, 2});
     assert(p2 && eq(*p2, P{4, 0}));
     auto reflectedLine = invertLine(Line<Real>{{1, -2}, {1, 2}}, {{0, 0}, 2});
-    assert(holds_alternative<C>(reflectedLine));
-    C reflectedCircle = get<C>(reflectedLine);
+    assert(!reflectedLine.isLine);
+    C reflectedCircle = reflectedLine.circle;
     for (P x : vector<P>{{1, -2}, {1, 0}, {1, 2}})
     {
         auto y = invert(x, {{0, 0}, 2});
         assert(y && eq(abs(*y - reflectedCircle.o), reflectedCircle.r));
     }
     auto sourceCircle = invertCircle(C{{3, 0}, 1}, {{0, 0}, 2});
-    assert(sourceCircle && holds_alternative<C>(*sourceCircle));
-    C sourceImage = get<C>(*sourceCircle);
+    assert(sourceCircle && !sourceCircle->isLine);
+    C sourceImage = sourceCircle->circle;
     for (P x : vector<P>{{4, 0}, {3, 1}, {3, -1}})
     {
         auto y = invert(x, {{0, 0}, 2});

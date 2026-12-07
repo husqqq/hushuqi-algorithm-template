@@ -2,7 +2,7 @@
 using namespace std;
 #define int long long
 
-class MajRange
+struct MajRange
 {
     // S[0] 是候选值编号，S[1] 是抵消后的剩余票数。
     using S = array<int, 2>;
@@ -92,7 +92,6 @@ class MajRange
         return merge(x, y);
     }
 
-  public:
     MajRange(const vector<int> &v, const vector<pair<int, int>> &plan = {}) : n(v.size())
     {
         // v 是初始数组，plan 列出以后所有可能的 {赋值位置,新值}。

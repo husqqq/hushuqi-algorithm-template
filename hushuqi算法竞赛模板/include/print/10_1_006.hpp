@@ -27,7 +27,7 @@ template <bool Inv = false, class T> void orFWT(T *a, int n, int d)
             {
                 T *x = a + (size_t)(l + s) * w;
                 T *y = x + (size_t)h * w;
-                if constexpr (!Inv)
+                if (!Inv)
                 {
                     for (int k = 0; k < w; k++)
                     {
@@ -70,7 +70,7 @@ template <bool Inv = false, class T> void orFWT(vector<T> &a)
         {
             for (int j = 0; j < h; j++)
             {
-                if constexpr (!Inv)
+                if (!Inv)
                 {
                     a[i + j + h] += a[i + j];
                 }
@@ -196,57 +196,40 @@ template <int P> int fwtSub(int x, int y)
     return x >= y ? x - y : x + (P - y);
 }
 
-template <int P, BitOp Op, bool Inv, int N> void fwtRec(int *a)
-{
-    // a 指向 N 项 [0,P) 代表元；N 是正 2 的幂，Op 指定位运算，Inv 指定逆变换；原地修改，无返回值。
-    constexpr int h = N / 2;
-    if constexpr (h)
-    {
-        fwtRec<P, Op, Inv, h>(a);
-        fwtRec<P, Op, Inv, h>(a + h);
-        for (int i = 0; i < h; i++)
-        {
-            int x = a[i], y = a[i + h];
-            if constexpr (Op == BitOp::Or)
-            {
-                a[i + h] = Inv ? fwtSub<P>(y, x) : fwtAdd<P>(x, y);
-            }
-            else if constexpr (Op == BitOp::And)
-            {
-                a[i] = Inv ? fwtSub<P>(x, y) : fwtAdd<P>(x, y);
-            }
-            else
-            {
-                int s = fwtAdd<P>(x, y);
-                int d = fwtSub<P>(x, y);
-                if constexpr (Inv)
-                {
-                    s = ((unsigned long long)s + (s & 1) * P) >> 1;
-                    d = ((unsigned long long)d + (d & 1) * P) >> 1;
-                }
-                a[i] = s;
-                a[i + h] = d;
-            }
-        }
-    }
-}
-
-template <int P, BitOp Op, bool Inv = false, int N = 1>
+template <int P, BitOp Op, bool Inv = false>
 void fwtMod(int *a, int n)
 {
-    // a 指向 n 项 [0,P) 代表元，n 是至多 2^30 的正 2 的幂；Op 指定位运算，Inv 指定逆变换。
-    // N 是递归分派起点，调用时保持默认值；原地修改 a，无返回值。
-    static_assert(1 < P && P < (1U << 31));
-    static_assert(Op != BitOp::Xor || (P & 1));
-    static_assert(N > 0 && N <= (1U << 30) && has_single_bit((unsigned long long)N));
-    assert(a && n >= N && n <= (1U << 30) && has_single_bit((unsigned long long)n));
-    if (n == N)
+    // a 指向 n 项 [0,P) 代表元，n 是至多 2^30 的正 2 的幂；Op 指定位运算，Inv 指定逆变换，原地修改，无返回值。
+    assert(a && n > 0 && n <= (1U << 30) && has_single_bit((unsigned long long)n));
+    for (int h = 1; h < n; h <<= 1)
     {
-        fwtRec<P, Op, Inv, N>(a);
-    }
-    else if constexpr (N < (1U << 30))
-    {
-        fwtMod<P, Op, Inv, N << 1>(a, n);
+        for (int i = 0; i < n; i += h << 1)
+        {
+            for (int j = 0; j < h; j++)
+            {
+                int x = a[i + j], y = a[i + j + h];
+                if (Op == BitOp::Or)
+                {
+                    a[i + j + h] = Inv ? fwtSub<P>(y, x) : fwtAdd<P>(x, y);
+                }
+                else if (Op == BitOp::And)
+                {
+                    a[i + j] = Inv ? fwtSub<P>(x, y) : fwtAdd<P>(x, y);
+                }
+                else
+                {
+                    int s = fwtAdd<P>(x, y);
+                    int d = fwtSub<P>(x, y);
+                    if (Inv)
+                    {
+                        s = ((unsigned long long)s + (s & 1) * P) >> 1;
+                        d = ((unsigned long long)d + (d & 1) * P) >> 1;
+                    }
+                    a[i + j] = s;
+                    a[i + j + h] = d;
+                }
+            }
+        }
     }
 }
 
@@ -307,16 +290,14 @@ template <int P> vector<int> xorConvMod(vector<int> a, vector<int> b)
 // 稀疏 XOR 卷积专用接口，模数固定为大素数。
 constexpr unsigned long long sparseXorMod = 1000000000000125953ULL;
 
-class XorMint
+struct XorMint
 {
-private:
     unsigned long long x = 0;
     static unsigned long long mulRaw(unsigned long long a, unsigned long long b)
     {
         return (unsigned long long)((unsigned __int128)a * b % sparseXorMod);
     }
 
-public:
     XorMint() = default;
     XorMint(long long v)
     {
@@ -371,9 +352,8 @@ public:
     }
 };
 
-class XorInfo
+struct XorInfo
 {
-private:
     static XorMint t, invt;
     static int maxBit;
     static int legendre(const XorMint &x)
@@ -413,7 +393,6 @@ private:
     XorInfo(XorMint p, XorMint q, long long e, int zero)
         : xp(p), xq(q), power(e), zeroCount(zero) {}
 
-public:
     XorMint xp = 1, xq = 1;
     long long power = 0;
     int zeroCount = 0;

@@ -2,7 +2,7 @@
 using namespace std;
 #define int long long
 
-class LineMinSeg
+struct LineMinSeg
 {
     // 当前维护区间最小值。若 a、b、c 均能安全取反，可保存 -a[i]：每次 add(l,r,b,c) 改为
     // add(l,r,-b,-c)，查询结果再取负；若存在最小负数则完整反向桥判定，不要只改最后一个 min。
@@ -146,7 +146,6 @@ class LineMinSeg
         return apply(pt[p], f).y;
     }
 
-  public:
     LineMinSeg(const vector<long long> &a) : n(a.size())
     {
         // a 是非空初始数组；建立每个节点的下凸包桥。

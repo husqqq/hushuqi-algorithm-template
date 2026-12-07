@@ -233,7 +233,7 @@ vector<long long> fourCycleCnt(int n, const vector<pair<int, int>> &edges)
         for (auto [mid, a] : g[top])
         {
             if (mid >= top) break;
-            int lim = lower_bound(g[mid].begin(), g[mid].end(), pair{top, -1}) - g[mid].begin();
+            int lim = lower_bound(g[mid].begin(), g[mid].end(), pair<int, int>{top, -1}) - g[mid].begin();
             for (int i = 0; i < lim; i++)
             {
                 auto [bot, b] = g[mid][i];
@@ -243,7 +243,7 @@ vector<long long> fourCycleCnt(int n, const vector<pair<int, int>> &edges)
         for (auto [mid, a] : g[top])
         {
             if (mid >= top) break;
-            int lim = lower_bound(g[mid].begin(), g[mid].end(), pair{top, -1}) - g[mid].begin();
+            int lim = lower_bound(g[mid].begin(), g[mid].end(), pair<int, int>{top, -1}) - g[mid].begin();
             for (int i = 0; i < lim; i++)
             {
                 auto [bot, b] = g[mid][i];
@@ -255,7 +255,7 @@ vector<long long> fourCycleCnt(int n, const vector<pair<int, int>> &edges)
         for (auto [mid, a] : g[top])
         {
             if (mid >= top) break;
-            int lim = lower_bound(g[mid].begin(), g[mid].end(), pair{top, -1}) - g[mid].begin();
+            int lim = lower_bound(g[mid].begin(), g[mid].end(), pair<int, int>{top, -1}) - g[mid].begin();
             for (int i = 0; i < lim; i++)
             {
                 path[g[mid][i].first] = 0;

@@ -3,15 +3,14 @@
 template <class K, class V> using HashMap = unordered_map<K, V, CustomHash>;
 template <class K> using HashSet = unordered_set<K, CustomHash>;
 
-template <class K, class V, uint32_t N, class H = CustomHash> class FixedHashMap
+template <class K, class V, uint32_t N, class H = CustomHash> struct FixedHashMap
 {
-    static_assert(1 <= N && N <= 30);
     static constexpr uint32_t CAP = 1U << N;
     static constexpr uint32_t MASK = CAP - 1;
 
     uint32_t cnt = 0;
-    unique_ptr<K[]> key{new K[CAP]};
-    unique_ptr<V[]> val{new V[CAP]};
+    vector<K> key = vector<K>(CAP);
+    vector<V> val = vector<V>(CAP);
     vector<unsigned long long> used = vector<unsigned long long>((CAP + 63) / 64);
     H hs;
 
@@ -46,7 +45,6 @@ template <class K, class V, uint32_t N, class H = CustomHash> class FixedHashMap
         return p;
     }
 
-  public:
     V &operator[](const K &x)
     {
         assert(cnt < CAP); // 调试检查，可删；容量必须严格大于不同键数。
@@ -96,15 +94,14 @@ template <class K, class V, uint32_t N, class H = CustomHash> class FixedHashMap
     }
 };
 
-template <class K, uint32_t N, class H = CustomHash> class FixedHashSet
+template <class K, uint32_t N, class H = CustomHash> struct FixedHashSet
 {
-    static_assert(1 <= N && N <= 30);
     static constexpr uint32_t CAP = 1U << N;
     static constexpr uint32_t MASK = CAP - 1;
 
     // cnt 是当前元素数，key 保存槽内键，used 标记槽是否占用。
     uint32_t cnt = 0;
-    unique_ptr<K[]> key{new K[CAP]};
+    vector<K> key = vector<K>(CAP);
     vector<unsigned long long> used = vector<unsigned long long>((CAP + 63) / 64);
     H hs;
 
@@ -139,7 +136,6 @@ template <class K, uint32_t N, class H = CustomHash> class FixedHashSet
         return p;
     }
 
-  public:
     bool insert(const K &x)
     {
         // x 是待插入键；首次插入返回 true，已经存在返回 false。

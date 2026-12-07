@@ -10,7 +10,7 @@ struct Coloring
     vector<int> color; // color[u] 是点 u 的颜色，编号从 0 开始。
 };
 
-class Dsatur
+struct Dsatur
 {
     int n, best;
     vector<unsigned long long> e;
@@ -98,7 +98,6 @@ class Dsatur
         }
     }
 
-  public:
     Dsatur(vector<unsigned long long> e) : n(e.size()), best(n + 1), e(move(e)), col(n, -1)
     {
         // e 是简单无向图邻接位集；构造精确染色器。

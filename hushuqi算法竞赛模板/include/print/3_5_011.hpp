@@ -6,7 +6,6 @@ using namespace std;
 
 template <class T> struct ImpTreap
 {
-  private:
     struct Node
     {
         // l、r 是左右儿子，sz 是子树元素数，pri 是随机小根堆优先级。
@@ -154,15 +153,14 @@ template <class T> struct ImpTreap
         return y;
     }
 
-  public:
-    explicit ImpTreap(int cap = 0)
+    ImpTreap(int cap = 0)
     {
         // cap 是预计节点总数，只用于预留池容量；构造空序列。
         assert(cap >= 0); // 调试检查，可删
         reserveNodes(cap);
     }
 
-    explicit ImpTreap(const vector<T> &a, int cap = 0)
+    ImpTreap(const vector<T> &a, int cap = 0)
     {
         // a 是初始序列，cap 是预计节点总数；在线性时间建出当前序列。
         assert(cap >= 0); // 调试检查，可删

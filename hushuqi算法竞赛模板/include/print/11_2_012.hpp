@@ -20,10 +20,9 @@ template <class T, class W = long long> struct PlanarEmbed
     int outer = -1;                // outer 是外部面的编号。
     vector<vector<pair<int, W>>> dual; // dual[f] 的元素是相邻面编号和分隔边权，允许平行边。
 
-    explicit PlanarEmbed(vector<Point<T>> point = {}) : point(move(point))
+    PlanarEmbed(vector<Point<T>> point = {}) : point(move(point))
     {
         // point 是平面嵌入各顶点的互异整数坐标；建立尚未加入边的嵌入。
-        static_assert(is_integral_v<T>);
     }
 
     void addEdge(int u, int v, const W &weight = W(1))

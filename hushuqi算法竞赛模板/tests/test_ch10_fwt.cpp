@@ -1,5 +1,11 @@
 #include "../include/full/10_1_006.hpp"
 
+#ifdef TEMPLATE_PRINT_VARIANT
+using TestU64 = unsigned long long;
+#else
+using TestU64 = uint64_t;
+#endif
+
 signed main()
 {
     vector<long long> a{1, 2, 3, 4};
@@ -10,7 +16,7 @@ signed main()
     vector<vector<pair<int, long long>>> factors = {
         {{0, 2}, {1, 3}}, {{0, 5}, {2, 7}}};
     assert((sparseXor(2, factors) ==
-            vector<uint64_t>{10, 15, 14, 21}));
+            vector<TestU64>{10, 15, 14, 21}));
     cout << "OK\n";
     return 0;
 }

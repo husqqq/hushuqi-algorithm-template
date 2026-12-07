@@ -4,7 +4,7 @@ using namespace std;
 
 #include "support/topic_common.hpp"
 
-class RerootHLD
+struct RerootHLD
 {
     // 成员变量：n 保存树的点数；timer 保存 DFS 计时器。
     int n, timer = 0;
@@ -67,7 +67,6 @@ class RerootHLD
         return vertexAt[position[anc] + 1];
     }
 
-  public:
     RerootHLD(vector<vector<int>> tree, int root = 0)
         : n(tree.size()), tree(move(tree)), parent(n, -1), depth(n), size(n), heavy(n, -1), head(n), position(n),
           vertexAt(n)

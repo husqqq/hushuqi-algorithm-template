@@ -6,8 +6,6 @@ template <class Acc = long long>
 Acc wqsPartition(const vector<int> &pre, int K)
 {
     // pre 是正数数组的前缀和，K 是目标段数；返回恰分 K 段的最小平方和。
-    static_assert(numeric_limits<Acc>::is_integer && numeric_limits<Acc>::is_signed &&
-                  sizeof(Acc) >= sizeof(long long));
     int n = (int)pre.size() - 1;
     assert(n >= 1 && 1 <= K && K <= n && pre[0] == 0); // 调试检查，可删。
     for (int i = 1; i <= n; i++)

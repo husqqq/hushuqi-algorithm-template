@@ -8,7 +8,7 @@ template <class Dist = long long> struct Johnson
     int n;
     vector<DEdge> e;
 
-    explicit Johnson(int n) : n(n)
+    Johnson(int n) : n(n)
     {
         // n 是点数；构造一张没有边的图。
     }

@@ -4,7 +4,7 @@
 using namespace std;
 #define int long long
 
-class CentroidTree
+struct CentroidTree
 {
     // n 是原树点数，g 是原树邻接表。
     int n;
@@ -72,8 +72,7 @@ class CentroidTree
         return c;
     }
 
-  public:
-    explicit CentroidTree(const vector<vector<int>> &g)
+    CentroidTree(const vector<vector<int>> &g)
         : n(g.size()), g(g), siz(n), tmp(n), ban(n), par(n, -1), dep(n)
     {
         // g 是 0 下标无向树；构造点分树，空树返回空父节点和深度表。

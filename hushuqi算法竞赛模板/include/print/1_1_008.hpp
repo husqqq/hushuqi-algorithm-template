@@ -7,7 +7,6 @@ using namespace std;
 
 template <uint32_t P> struct MInt
 {
-    static_assert(1 < P && P <= 1000000007);
     uint32_t x = 0; // 固定 32 位以保证对象为 4 字节，提高大数组的缓存密度。
 
     MInt(long long v = 0)

@@ -21,22 +21,14 @@ struct Tag
 
 struct Info
 {
-    // sum 是区间和，len 是区间叶子数。
+    // sum 是区间和，len 是区间叶子数；默认构造为空区间单位元。
     long long sum = 0;
-    int len = 1;
+    int len = 0;
 
-    Info() = default; // 默认构造一个值为 0 的叶子信息
+    Info() = default;
     Info(long long x) : sum(x), len(1)
     {
         // x 是叶子的初始值。
-    }
-
-    static Info identity()
-    {
-        // 无参数；返回长度为 0 的空区间信息，作为合并单位元。
-        Info c;
-        c.len = 0;
-        return c;
     }
 
     // 把区间加标记作用到当前节点。
@@ -64,19 +56,15 @@ template <class Info, class Tag> struct LazySeg
     vector<Tag> tag;
     vector<unsigned char> has;
 
-    static Info identity()
-    {
-        // 无参数；Info 自带 identity() 时用它，否则用默认构造值作为合并单位元。
-        if constexpr (requires { Info::identity(); })
-            return Info::identity();
-        else
-            return Info{};
-    }
-
     LazySeg(int n = 0)
     {
-        // n 是叶子数；每个叶子由 Info{} 默认构造成初始信息。
+        // n 是叶子数；每个叶子默认初始化为单位元 Info{}。
         init(n);
+    }
+    LazySeg(int n, Info v)
+    {
+        // n 是叶子数，v 是每个叶子的初始信息。
+        init(n, v);
     }
     LazySeg(const vector<Info> &a)
     {
@@ -86,7 +74,7 @@ template <class Info, class Tag> struct LazySeg
 
     void init(int n_)
     {
-        // n_ 是新的叶子数；用 n_ 个 Info{} 重建默认数组。
+        // n_ 是新的叶子数；用 n_ 个 Info{} 重建数组。
         assert(n_ >= 0); // 调试检查，可删
         n = n_;
         tr.assign(4 * max<int>(n, 1), Info{});
@@ -97,6 +85,13 @@ template <class Info, class Tag> struct LazySeg
             vector<Info> a(n);
             build(1, 0, n, a);
         }
+    }
+
+    void init(int n_, Info v)
+    {
+        // n_ 是新的叶子数，v 是统一初始叶子信息。
+        assert(n_ >= 0); // 调试检查，可删
+        init(vector<Info>(n_, v));
     }
 
     void init(const vector<Info> &a)
@@ -177,7 +172,7 @@ template <class Info, class Tag> struct LazySeg
         // p、[l,r) 是当前节点， [ql,qr) 是询问区间；返回相交部分的信息。
         if (qr <= l || r <= ql)
         {
-            return identity();
+            return Info{};
         }
         if (ql <= l && r <= qr)
         {

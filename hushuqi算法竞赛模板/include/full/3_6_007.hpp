@@ -4,7 +4,7 @@ using namespace std;
 
 #include "../topic_common.hpp"
 
-template <class T> class PerArray
+template <class T> struct PerArray
 {
     struct Node
     {
@@ -56,8 +56,7 @@ template <class T> class PerArray
         return q;
     }
 
-  public:
-    explicit PerArray(const vector<T> &a) : n(a.size())
+    PerArray(const vector<T> &a) : n(a.size())
     {
         // a 是初始数组；建立版本 0，空数组的根为 0。
         roots.push_back(n ? build(a, 0, n) : 0);

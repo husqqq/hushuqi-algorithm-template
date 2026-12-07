@@ -354,7 +354,6 @@ struct HexBigInt
         return s;
     }
 
-  private:
     static constexpr int naiveDiv = 64; // 改用竖式除法的 limb 数阈值。
 
     static void trim(vector<uint32_t> &x)
@@ -979,7 +978,6 @@ struct FastBigInt
         return divmod(x, y).second;
     }
 
-  private:
     static void trim(vector<uint32_t> &x)
     {
         // x 是小端 B 进制块；原地删除高位零，零变为空，无返回值。

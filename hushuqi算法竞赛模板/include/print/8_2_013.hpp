@@ -10,8 +10,6 @@ template <class T = long long>
 T youngTab(const vector<int> &row)
 {
     // row 是非增的行长分拆；返回标准 Young 表数量。
-    static_assert(numeric_limits<T>::is_integer && numeric_limits<T>::is_signed &&
-                  sizeof(T) >= sizeof(long long));
     size_t cells = 0;
     for (int i = 0; i < (int)row.size(); i++)
     {

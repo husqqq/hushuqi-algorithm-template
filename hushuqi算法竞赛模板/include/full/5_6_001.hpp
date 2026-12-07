@@ -4,7 +4,7 @@
 using namespace std;
 #define int long long
 
-class Hungarian
+struct Hungarian
 {
     // nl、nr 是左右部点数，g[u] 保存左点 u 的全部邻点。
     int nl, nr;
@@ -35,7 +35,6 @@ class Hungarian
         return false;
     }
 
-  public:
     Hungarian(int nl, int nr) : nl(nl), nr(nr), g(nl), ml(nl, -1), mr(nr, -1), vis(nr)
     {
         // nl、nr 是左右部点数；构造空二分图，无返回值。

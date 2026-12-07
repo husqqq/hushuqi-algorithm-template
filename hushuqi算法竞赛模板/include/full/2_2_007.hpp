@@ -10,7 +10,7 @@ template <class T> struct Rectangle
     T x1, y1, x2, y2;
 };
 
-template <class T, class Acc = T> class RectUnion
+template <class T, class Acc = T> struct RectUnion
 {
     struct Event
     {
@@ -90,9 +90,9 @@ template <class T, class Acc = T> class RectUnion
         {
             return {};
         }
-        ranges::sort(ys);
+        sort(ys.begin(), ys.end());
         ys.erase(unique(ys.begin(), ys.end()), ys.end());
-        ranges::sort(ev, {}, &Event::x);
+        sort(ev.begin(), ev.end(), [](const Event &a, const Event &b) { return a.x < b.x; });
         int n = (int)ys.size() * 4;
         cov.assign(n, 0);
         seg.assign(n, 0);
@@ -136,7 +136,6 @@ template <class T, class Acc = T> class RectUnion
         return {ar, peri};
     }
 
-  public:
     Acc area(const vector<Rectangle<T>> &a)
     {
         // a 是输入矩形集合；返回全部轴平行矩形并集的面积。

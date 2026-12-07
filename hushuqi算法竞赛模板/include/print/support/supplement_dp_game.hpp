@@ -122,7 +122,7 @@ int splitBoard(const vector<vector<int>> &a, int parts)
     vector<vector<int>> s(n + 1, vector<int>(m + 1));
     for (int i = 0; i < n; i++)
     {
-        assert(static_cast<int>(a[i].size()) == m);
+        assert((int)(a[i].size()) == m);
         for (int j = 0; j < m; j++)
         {
             s[i + 1][j + 1] = s[i][j + 1] + s[i + 1][j] - s[i][j] + a[i][j];
@@ -227,7 +227,7 @@ array<int, 3> kthMove(int n, unsigned long long k)
     int disk = countr_zero(k) + 1;
     unsigned long long before = (k >> disk) + 1;
     int dir = ((n - disk) & 1) ? 1 : -1;
-    int from = (dir * static_cast<int>(before - 1) % 3 + 3) % 3;
+    int from = (dir * (int)(before - 1) % 3 + 3) % 3;
     int to = (from + dir + 3) % 3;
     return {disk, from, to};
 }

@@ -113,7 +113,6 @@ inline long long detAny(vector<vector<long long>> a, long long mod)
 
 template <uint32_t P> uint32_t detPrimeFast(const vector<vector<long long>> &src)
 {
-    static_assert(1 < P && P < (1U << 30));
     uint32_t n = src.size();
     vector<unsigned long long> a((size_t)n * n);
     vector<uint32_t> cnt(n);

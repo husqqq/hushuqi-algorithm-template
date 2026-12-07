@@ -4,7 +4,7 @@
 using namespace std;
 #define int long long
 
-template <class T> class RadixHeap
+template <class T> struct RadixHeap
 {
     using Key = unsigned long long; // 键依赖 64 位无符号异或与位宽。
     // b[i] 保存与 last 的最高不同位落在第 i 桶的键值对。
@@ -43,7 +43,6 @@ template <class T> class RadixHeap
         b[p].clear();
     }
 
-  public:
     bool empty() const
     {
         // 无参数；返回堆是否为空。

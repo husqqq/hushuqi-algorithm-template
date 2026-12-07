@@ -1,7 +1,7 @@
 #pragma once
 #include "3_3_002.hpp"
 
-template <class T, class F> class RangeSetSeg
+template <class T, class F> struct RangeSetSeg
 {
     struct Node
     {
@@ -119,7 +119,6 @@ template <class T, class F> class RangeSetSeg
                   prod(2 * p + 1, m, r, ql, qr, level - 1));
     }
 
-  public:
     RangeSetSeg(const vector<T> &a, T e, F op) : n(a.size()), e(move(e)), op(move(op))
     {
         // a 是初始序列，e 是运算幺元，op 是从左段到右段的结合运算；允许空序列。

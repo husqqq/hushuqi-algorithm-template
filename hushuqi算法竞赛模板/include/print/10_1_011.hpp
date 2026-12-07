@@ -7,7 +7,7 @@ template <class T> struct Ranked
     int n = 0; // 集合变量数，掩码范围是 [0,2^n)。
     vector<T> a; // 按掩码优先连续保存，每个掩码依次存放 0..n 秩。
 
-    explicit Ranked(int m = 0) : n(m)
+    Ranked(int m = 0) : n(m)
     {
         // m 是集合变量数；构造全零秩表。
         assert(0 <= m && m <= 30); // 调试检查，可删。

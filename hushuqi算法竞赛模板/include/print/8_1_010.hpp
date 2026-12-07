@@ -10,8 +10,6 @@ template <class T = long long>
 T comb(T n, int k)
 {
     // n 是非负上标，k 是下标；返回二项式系数。
-    static_assert(numeric_limits<T>::is_integer && numeric_limits<T>::is_signed &&
-                  sizeof(T) >= sizeof(long long));
     assert(n >= 0); // 调试检查，可删。
     if (k < 0 || (T)k > n)
     {
@@ -40,8 +38,6 @@ template <class T = long long>
 T unlabBoxDist(int balls, int boxes, bool nonempty)
 {
     // balls 是球数，boxes 是盒数，nonempty 表示每盒非空；返回方案数。
-    static_assert(numeric_limits<T>::is_integer && numeric_limits<T>::is_signed &&
-                  sizeof(T) >= sizeof(long long));
     assert(balls >= 0 && boxes >= 0); // 调试检查，可删。
     if (boxes == 0)
     {

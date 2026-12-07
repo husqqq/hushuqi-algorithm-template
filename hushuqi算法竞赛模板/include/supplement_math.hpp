@@ -79,7 +79,7 @@ optional<array<int, 3>> monoTriangle(const vector<vector<int>> &col)
     int n = col.size();
     for (int i = 0; i < n; i++)
     {
-        assert(static_cast<int>(col[i].size()) == n);
+        assert((int)(col[i].size()) == n);
         for (int j = i + 1; j < n; j++)
         {
             for (int k = j + 1; k < n; k++)
@@ -600,7 +600,7 @@ Mat mul(const Mat &a, const Mat &b)
     Mat c(n, vector<long double>(m));
     for (int i = 0; i < n; i++)
     {
-        assert(static_cast<int>(a[i].size()) == k);
+        assert((int)(a[i].size()) == k);
         for (int p = 0; p < k; p++)
         {
             for (int j = 0; j < m; j++)
@@ -619,7 +619,7 @@ Mat inv(Mat a)
     Mat b(n, vector<long double>(2 * n));
     for (int i = 0; i < n; i++)
     {
-        assert(static_cast<int>(a[i].size()) == n);
+        assert((int)(a[i].size()) == n);
         copy(a[i].begin(), a[i].end(), b[i].begin());
         b[i][n + i] = 1;
     }
@@ -661,18 +661,18 @@ Mat woodbury(const Mat &ai, const Mat &u, const Mat &ci, const Mat &v)
     Mat left = mul(ai, u);
     Mat mid = ci;
     Mat vaiu = mul(mul(v, ai), u);
-    for (int i = 0; i < static_cast<int>(mid.size()); i++)
+    for (int i = 0; i < (int)(mid.size()); i++)
     {
-        for (int j = 0; j < static_cast<int>(mid.size()); j++)
+        for (int j = 0; j < (int)(mid.size()); j++)
         {
             mid[i][j] += vaiu[i][j];
         }
     }
     Mat sub = mul(mul(left, inv(mid)), mul(v, ai));
     Mat ans = ai;
-    for (int i = 0; i < static_cast<int>(ans.size()); i++)
+    for (int i = 0; i < (int)(ans.size()); i++)
     {
-        for (int j = 0; j < static_cast<int>(ans.size()); j++)
+        for (int j = 0; j < (int)(ans.size()); j++)
         {
             ans[i][j] -= sub[i][j];
         }
@@ -688,7 +688,7 @@ long double maxRatio(const vector<long double> &a, const vector<long double> &b,
 {
     // a、b 是分子分母贡献且 b[i] 为正，k 是恰选数量；返回最大比值。
     int n = a.size();
-    assert(static_cast<int>(b.size()) == n && 1 <= k && k <= n);
+    assert((int)(b.size()) == n && 1 <= k && k <= n);
     long double l = 0, r = 0;
     for (int i = 0; i < n; i++)
     {
@@ -730,7 +730,7 @@ vector<long double> derivative(const vector<long double> &a)
     // a[i] 是 x^i 系数；返回导函数系数。
     if (a.size() <= 1) return {0};
     vector<long double> b(a.size() - 1);
-    for (int i = 1; i < static_cast<int>(a.size()); i++)
+    for (int i = 1; i < (int)(a.size()); i++)
     {
         b[i - 1] = i * a[i];
     }
@@ -742,7 +742,7 @@ vector<long double> integral(const vector<long double> &a, long double c = 0)
     // a 是多项式系数，c 是积分常数；返回一个原函数的系数。
     vector<long double> b(a.size() + 1);
     b[0] = c;
-    for (int i = 0; i < static_cast<int>(a.size()); i++)
+    for (int i = 0; i < (int)(a.size()); i++)
     {
         b[i + 1] = a[i] / (i + 1);
     }

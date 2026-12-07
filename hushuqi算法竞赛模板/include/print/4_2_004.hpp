@@ -4,13 +4,12 @@ using namespace std;
 
 #include "support/topic_common.hpp"
 
-template <int A = 26> class SubseqAM
+template <int A = 26> struct SubseqAM
 {
     // nxt[i][c] 是位置 i（含）之后字符 c 的首次出现位置。
     vector<array<int, A>> nxt;
 
-  public:
-    explicit SubseqAM(const vector<int> &s) : nxt(s.size() + 1)
+    SubseqAM(const vector<int> &s) : nxt(s.size() + 1)
     {
         // s 是 [0,A) 内的文本序列；从右向左建立跳转表。
         int n = s.size();

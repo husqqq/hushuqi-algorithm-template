@@ -20,7 +20,7 @@ bool convFit(int n, int m)
            (__int128)n + m - 1 <= NTT_LIM + 2;
 }
 
-class FastNTT
+struct FastNTT
 {
     // root[i]、iroot[i] 分别保存 2 的 i 次单位根及其逆元。
     static inline array<int, 24> root;
@@ -69,7 +69,6 @@ class FastNTT
         }
     }
 
-  public:
     static void dft(Z *a, int n)
     {
         // a 指向长度 n 的连续系数，n 是至多 2^23 的正 2 的幂；原地完成正变换。
@@ -283,7 +282,7 @@ class FastNTT
     }
 };
 
-class NTT32
+struct NTT32
 {
     // 本类服务原始 int 切片，复用位逆序表与 unsigned long long 工作区，并延迟蝶形加减结果的归一化。
     // 它与 FastNTT 的 Z 容器接口用途不同；2^17 上限保证最终归一化乘法不会溢出 unsigned long long。
@@ -348,7 +347,6 @@ class NTT32
         }
     }
 
-  public:
     NTT32(int n = 0) : mx(n), w(n), buf(n)
     {
         // n 是最大变换长度，必须为 0 或不超过 2^17 的二次幂；预处理各级连续单位根。

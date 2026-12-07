@@ -64,16 +64,14 @@ size[u] += size[v];
     return ans;
 }
 
-template <long long P> class DynTreeAff
+template <long long P> struct DynTreeAff
 {
-public:
     struct Info
     {
         bool vertex = true;
         long long a = 0, b = 0;
     };
 
-private:
     struct Path
     {
         long long a = 1, b = 0, sum = 0, count = 0;
@@ -207,8 +205,7 @@ private:
         return x;
     }
 
-public:
-    explicit DynTreeAff(const vector<Info> &info = {}) : t(info.size() + 1)
+    DynTreeAff(const vector<Info> &info = {}) : t(info.size() + 1)
     {
         // info 中点节点取 {true,value,0}，边节点取 {false,a,b}。
         for (int i = 0; i < (int)info.size(); i++)

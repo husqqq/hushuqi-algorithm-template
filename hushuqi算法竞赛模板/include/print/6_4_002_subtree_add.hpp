@@ -2,7 +2,7 @@
 
 #include "support/base.hpp"
 
-template <class Acc = long long> class DynSubAddSum
+template <class Acc = long long> struct DynSubAddSum
 {
     struct Node
     {
@@ -126,8 +126,7 @@ template <class Acc = long long> class DynSubAddSum
         push(x);
     }
 
-public:
-    explicit DynSubAddSum(const vector<Acc> &value = {}) : t(value.size() + 1)
+    DynSubAddSum(const vector<Acc> &value = {}) : t(value.size() + 1)
     {
         t[0].size = 0;
         for (int i = 0; i < (int)value.size(); i++)
@@ -176,7 +175,7 @@ public:
     }
 };
 
-template <class Acc = long long> class DynSubExact
+template <class Acc = long long> struct DynSubExact
 {
     struct Node
     {
@@ -306,8 +305,7 @@ template <class Acc = long long> class DynSubExact
         fetch(x);
     }
 
-public:
-    explicit DynSubExact(const vector<Acc> &value = {}) : nodes(value.size())
+    DynSubExact(const vector<Acc> &value = {}) : nodes(value.size())
     {
         none.p = &none;
         none.ch[0] = none.ch[1] = &none;

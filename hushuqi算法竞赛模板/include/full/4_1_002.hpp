@@ -84,7 +84,6 @@ int minPeriod(const string &s)
 
 template <int A = 26, char F = 'a'> struct KMPAutomaton
 {
-    static_assert(0 < A && A <= 256 - (unsigned char)F);
     // pattern 保存模式串，pi 是其前缀函数，go[state][字符] 是 DFA 转移后的匹配长度。
     string pattern;
     vector<int> pi;
@@ -96,7 +95,7 @@ template <int A = 26, char F = 'a'> struct KMPAutomaton
         build("");
     }
 
-    explicit KMPAutomaton(const string &s)
+    KMPAutomaton(const string &s)
     {
         // s 是模式串；构造其所有前缀匹配状态的自动机。
         build(s);

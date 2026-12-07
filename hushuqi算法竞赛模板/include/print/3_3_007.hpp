@@ -1,7 +1,7 @@
 #pragma once
 #include "3_3_002.hpp"
 
-template <class T, class F> class SparsePtSeg
+template <class T, class F> struct SparsePtSeg
 {
     struct Node
     {
@@ -105,7 +105,6 @@ template <class T, class F> class SparsePtSeg
         prod(t[p].r, m, r, ql, qr, ans);
     }
 
-  public:
     SparsePtSeg(long long lo, long long hi, T e, F op) : lo(lo), hi(hi), e(move(e)), op(move(op))
     {
         // lo、hi 是非空半开整数值域，e 是未写位置的值，op 是保持左右顺序的结合运算。
@@ -152,7 +151,7 @@ template <class T, class F> class SparsePtSeg
     }
 };
 
-class DynamicSeg
+struct DynamicSeg
 {
     struct Add
     {
@@ -166,7 +165,6 @@ class DynamicSeg
     // tr 是泛型稀疏线段树的加法实例，保留旧的单点加、区间和接口。
     SparsePtSeg<long long, Add> tr;
 
-  public:
     DynamicSeg(long long lo, long long hi) : tr(lo, hi, 0, Add{})
     {
         // lo、hi 是非空半开值域边界；初始所有点均为零。

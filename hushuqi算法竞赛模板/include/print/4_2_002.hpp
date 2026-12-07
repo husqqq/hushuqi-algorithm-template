@@ -2,9 +2,8 @@
 using namespace std;
 #define int long long
 
-template <int A = 26> class AC
+template <int A = 26> struct AC
 {
-  public:
     struct Node
     {
         // ch 是 Trie 实边，nxt 是补全失配后的自动机转移。
@@ -19,12 +18,10 @@ template <int A = 26> class AC
         }
     };
 
-  private:
     // t 是状态表，pos 按插入顺序保存各模式终态。
     vector<Node> t{1};
     vector<int> pos;
 
-  public:
     int add(const string &s, char fst = 'a')
     {
         // s 是非空模式串，fst 是字符集起始字节；返回模式终态。

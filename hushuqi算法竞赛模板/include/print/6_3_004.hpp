@@ -3,15 +3,13 @@
 // TreePathSum 的完整实现与动态树公共模块共用，避免重复维护。
 #include "6_4_001.hpp"
 
-template <long long P> class TreePathComp
+template <long long P> struct TreePathComp
 {
-public:
     struct Func
     {
         long long a = 1, b = 0; // 表示一次函数 a*x+b（模 P）。
     };
 
-private:
     vector<int> fa, dep, siz, son, top, in;
     int n = 1;
     vector<Func> fw, bw; // fw、bw 分别保存区间正序与逆序复合。
@@ -44,7 +42,6 @@ private:
         return {compose(lf, rf), compose(rb, lb)};
     }
 
-public:
     TreePathComp(const vector<vector<int>> &g, const vector<Func> &f, int root = 0)
         : fa(g.size(), -1), dep(g.size()), siz(g.size(), 1), son(g.size(), -1),
           top(g.size()), in(g.size())

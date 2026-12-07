@@ -70,7 +70,7 @@ inline vector<long long> rangeSubs(const string &s, const vector<array<int, 2>> 
             pos[v] = in[v] + 1;
         }
     }
-    LazySeg<Info, Tag> seg(n); // 各起点已被后续相同子串替代的出现次数取负。
+    LazySeg<Info, Tag> seg(n, Info(0)); // 各起点已被后续相同子串替代的出现次数取负。
     Seg<MaxInfo> mx(vector<MaxInfo>(states, MaxInfo{0})); // 子树中最近的已扫描前缀末位置。
     vector<int> top(n + 1); // top[p] 是颜色 p 所在链段的上边界，不含该状态。
     vector<unsigned char> seen(states); // 标记已出现过的后缀链接树状态。

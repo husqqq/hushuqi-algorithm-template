@@ -4,9 +4,8 @@ using namespace std;
 
 #include "support/topic_common.hpp"
 
-class SuffixTree
+struct SuffixTree
 {
-  public:
     struct Node
     {
         // [left,right) 是父边在原串中的标签区间，parent 是父节点，suffixLink 是后缀链接。
@@ -20,7 +19,6 @@ class SuffixTree
         }
     };
 
-  private:
     struct State
     {
         // node 是当前边的下端节点，position 是从该边起点走过的字符数。
@@ -121,9 +119,8 @@ class SuffixTree
         }
     }
 
-  public:
     // 需要显式叶子时，在末尾加入一个小于字母表中所有字符的哨兵。
-    explicit SuffixTree(string text) : text(move(text))
+    SuffixTree(string text) : text(move(text))
     {
         // text 是原字符串；按顺序完成 Ukkonen 在线构造。
         nodes.reserve(this->text.size() * 2 + 1);

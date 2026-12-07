@@ -4,7 +4,7 @@ using namespace std;
 
 #include "../topic_common.hpp"
 
-class DelDAG
+struct DelDAG
 {
     // 成员变量：n 保存图的点数。
     int n;
@@ -13,8 +13,7 @@ class DelDAG
     // 成员变量：edges 保存全部原图边。
     vector<pair<int, int>> edges;
 
-  public:
-    explicit DelDAG(int n) : n(n), graph(n)
+    DelDAG(int n) : n(n), graph(n)
     {
         // 参数 n 表示 图的点数；构造指定点数的删点 DAG 维护器，无返回值。
     }

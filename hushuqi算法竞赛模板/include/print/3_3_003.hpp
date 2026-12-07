@@ -48,7 +48,7 @@ template <class T> struct AffineInfo
     }
 };
 
-template <class T> class AffPointSeg
+template <class T> struct AffPointSeg
 {
     // n 是叶子数；a 保存初始点值；tag 和 has 保存尚未下传的仿射修改。
     int n; // n 是叶子数。
@@ -114,7 +114,6 @@ template <class T> class AffPointSeg
         return ans;
     }
 
-  public:
     AffPointSeg(vector<T> a) : n(a.size()), a(move(a))
     {
         // a 是初始点值；构造仅分配延迟标记，不维护区间摘要。
@@ -141,16 +140,14 @@ template <class T> class AffPointSeg
     }
 };
 
-class HistMaxSeg
+struct HistMaxSeg
 {
-  public:
     struct Info
     {
         // cur、hist 分别是区间当前最大值和历次修改后的历史最大值。
         long long cur, hist;
     };
 
-  private:
     static constexpr long long neg = numeric_limits<long long>::lowest() / 2; // neg 表示 max-plus 意义下的负无穷，取一半防止相加溢出。
     struct Tag
     {
@@ -233,8 +230,7 @@ class HistMaxSeg
         return {max(a.cur, b.cur), max(a.hist, b.hist)};
     }
 
-  public:
-    explicit HistMaxSeg(const vector<long long> &a) : n(a.size()), tr(4 * max<int>(n, 1), {neg, neg}), lz(4 * max<int>(n, 1))
+    HistMaxSeg(const vector<long long> &a) : n(a.size()), tr(4 * max<int>(n, 1), {neg, neg}), lz(4 * max<int>(n, 1))
     {
         // a 是非空初始数组；建立当前最大值与历史最大值线段树。
         assert(n > 0); // 调试检查，可删

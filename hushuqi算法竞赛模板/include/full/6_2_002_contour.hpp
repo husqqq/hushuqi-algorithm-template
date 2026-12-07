@@ -13,7 +13,7 @@ struct Fenwick
 {
     vector<long long> bit;
     Fenwick() = default;
-    explicit Fenwick(int n) : bit(n + 1) {}
+    Fenwick(int n) : bit(n + 1) {}
     void add(int p, long long value)
     {
         for (++p; p < (int)bit.size(); p += p & -p)
@@ -76,7 +76,7 @@ struct Bucket
     }
 };
 
-class Index
+struct Index
 {
     int n = 0;
     vector<vector<int>> graph;
@@ -159,8 +159,7 @@ enumerate(cen, v, branch);
         }
     }
 
-public:
-    explicit Index(const vector<vector<int>> &g)
+    Index(const vector<vector<int>> &g)
         : n(g.size()), graph(g), removed(n), subtree(n), parent(n), paths(n), all(n), branches(n),
           branchCoord(n), allCoord(n)
     {
@@ -182,11 +181,10 @@ public:
 };
 }
 
-template <class T = long long> class PtSetRngSum
+template <class T = long long> struct PtSetRngSum
 {
     contour_dtl::Index index;
     vector<T> value;
-public:
     PtSetRngSum(const vector<vector<int>> &g, const vector<T> &a) : index(g), value(a.size())
     {
         assert(g.size() == a.size());
@@ -218,11 +216,10 @@ public:
     }
 };
 
-template <class T = long long> class PtGetRngAdd
+template <class T = long long> struct PtGetRngAdd
 {
     contour_dtl::Index index;
     vector<T> value;
-public:
     PtGetRngAdd(const vector<vector<int>> &g, const vector<T> &a) : index(g), value(a) {}
     T get(int u) const
     {

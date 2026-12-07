@@ -2,12 +2,10 @@
 using namespace std;
 #define int long long
 
-template <class M> class SortSeg
+template <class M> struct SortSeg
 {
-  public:
     using T = typename M::T;
 
-  private:
     struct Node
     {
         // l、r 是值域左右儿子；sz 是元素数；f、b 分别按键升序、降序合并。
@@ -227,7 +225,6 @@ template <class M> class SortSeg
         outSet(l, all(rt[l], d));
     }
 
-  public:
     SortSeg(int K, const vector<int> &key, const vector<T> &a) : n(key.size()), K(K), rt(n), rev(n)
     {
         // K 是键值域 [0,K) 的右端点；key、a 分别是每个位置的互异键和幺半群值。

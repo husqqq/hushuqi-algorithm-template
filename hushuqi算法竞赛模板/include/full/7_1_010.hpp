@@ -7,9 +7,6 @@ template <unsigned P> struct Mont
 {
     unsigned x = 0;   // Montgomery 域表示，即 (真值 * 2^32) mod P，范围 [0,2P)
 
-    static_assert(P > 0 && (P & 1));
-    static_assert(P < (1U << 30));
-
     static constexpr unsigned inv()
     {
         // 返回 P 关于 2^32 的负逆 r：满足 P*r ≡ -1 (mod 2^32)，牛顿迭代 5 次收敛。

@@ -2,10 +2,8 @@
 using namespace std;
 #define int long long
 
-template <class T, int LOG = 20> class PersistQueue
+template <class T, int LOG = 20> struct PersistQueue
 {
-    static_assert(1 <= LOG && LOG < 63);
-
     struct Node
     {
         // value 是本次入队的值；up[k] 是沿历史尾链向前 2^k 步的节点编号。
@@ -38,8 +36,7 @@ template <class T, int LOG = 20> class PersistQueue
         return p;
     }
 
-  public:
-    explicit PersistQueue(int cap = 0)
+    PersistQueue(int cap = 0)
     {
         // cap 是预计总操作数，仅用于预留节点和版本容量；默认 LOG=20 覆盖 Q<=5e5。
         assert(0 <= cap && (unsigned long long)cap < (1ULL << LOG)

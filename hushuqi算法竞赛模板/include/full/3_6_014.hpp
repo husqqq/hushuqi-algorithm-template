@@ -6,14 +6,13 @@ using namespace std;
 
 #include "../topic_common.hpp"
 
-class FastSet
+struct FastSet
 {
     // n 是元素宇宙 [0,n) 的大小。
     int n = 0;
     // a[0] 按元素位存集合；a[k+1] 按 a[k] 中非空 64 位字存摘要位。
     vector<vector<unsigned long long>> a;
 
-  public:
     FastSet(int n = 0)
     {
         // n 是元素宇宙大小；构造一个初始为空的集合。

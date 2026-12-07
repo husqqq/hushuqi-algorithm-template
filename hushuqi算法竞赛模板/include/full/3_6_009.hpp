@@ -1,6 +1,6 @@
 #include "../base.hpp"
 
-class Freq
+struct Freq
 {
     // a 是当前数组，id 把值映射到内部编号。
     vector<int> a;
@@ -35,7 +35,6 @@ class Freq
         return ans;
     }
 
-  public:
     Freq(vector<int> init, const vector<pair<int, int>> &qs) : a(move(init))
     {
         // init 是初始数组，qs 是以后可能写入的全部 {位置,值}。

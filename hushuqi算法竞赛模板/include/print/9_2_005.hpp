@@ -40,7 +40,6 @@ struct Simplex
         a[m + 1][n] = 1;
     }
 
-private:
     void pivot(int r, int s)
     {
         // r 是离基变量所在行，s 是入基变量所在列；用 a[r][s] 换基并更新整张表。
@@ -119,7 +118,6 @@ private:
         }
     }
 
-public:
     pair<long double, vector<long double>> solve()
     {
         // 返回最优值与变量；不可行返回 -linf，无界返回 linf，二者的解向量均为空。

@@ -4,7 +4,7 @@ using namespace std;
 
 #include "support/topic_common.hpp"
 
-class BIT2
+struct BIT2
 {
     // xs 是可更新横坐标；ys[i] 是外层节点 i 收集的纵坐标。
     vector<int> xs;
@@ -12,8 +12,7 @@ class BIT2
     // tr[i] 是外层节点 i 对应的纵坐标 BIT。
     vector<vector<long long>> tr;
 
-  public:
-    explicit BIT2(const vector<pair<int, int>> &pts = {})
+    BIT2(const vector<pair<int, int>> &pts = {})
     {
         // pts 列出所有可能发生更新的二维坐标。
         prepare(pts);

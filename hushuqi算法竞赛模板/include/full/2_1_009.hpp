@@ -16,7 +16,7 @@ struct DLX
     // cur 是当前递归路径选中的行编号，ans 是找到的完整答案。
     vector<int> cur, ans;
 
-    explicit DLX(int cols, int reserveNodes = 0)
+    DLX(int cols, int reserveNodes = 0)
         : m(cols), l(m + 1), r(m + 1), u(m + 1), d(m + 1), row(m + 1), col(m + 1), sz(m + 1)
     {
         // cols 是列数，reserveNodes 是预估的数据节点数；建立带根节点的列链表。
@@ -86,7 +86,6 @@ struct DLX
         return ans;
     }
 
-  private:
     void cover(int c)
     {
         // c 是当前仍在列链表中的列编号；从结构中删除该列及与其冲突的行。

@@ -6,7 +6,7 @@ using namespace std;
 #include "5_6_002.hpp"
 #include "5_6_003.hpp"
 
-class HopKarpCSR
+struct HopKarpCSR
 {
     int nl, nr; // nl、nr 是左右部点数。
     // edge[i][0]、edge[i][1] 是第 i 条边的左右端点。
@@ -97,7 +97,6 @@ class HopKarpCSR
         return false;
     }
 
-  public:
     HopKarpCSR(int nl, int nr) : nl(nl), nr(nr), ml(nl, -1), mr(nr, -1), dep(nl)
     {
         // nl、nr 是左右部点数；构造空边集，无返回值。

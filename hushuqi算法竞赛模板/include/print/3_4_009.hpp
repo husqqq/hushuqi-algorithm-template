@@ -2,7 +2,7 @@
 
 #include "3_4_005.hpp"
 
-template <int LOG = 17> class StaticRngLIS
+template <int LOG = 17> struct StaticRngLIS
 {
     static constexpr int none = -1; // 部分排列中未定义的映射；性能版路径用 32 位节省工作区。
 
@@ -274,8 +274,7 @@ template <int LOG = 17> class StaticRngLIS
         return partMongeMul(move(lowPad), move(highPad));
     }
 
-  public:
-    explicit StaticRngLIS(vector<int> a = {}, bool strict = true)
+    StaticRngLIS(vector<int> a = {}, bool strict = true)
     {
         // a 是任意静态整数序列；strict 为真查严格递增，为假查非下降长度。
         init(move(a), strict);

@@ -16,8 +16,6 @@ template <class Dist = long long>
 Dia<Dist> treeDiameter(const vector<vector<pair<int, long long>>> &g)
 {
     // g 是非负边权树；返回直径长度与一条直径路径。
-    static_assert(numeric_limits<Dist>::is_integer && numeric_limits<Dist>::is_signed &&
-                  sizeof(Dist) >= sizeof(long long));
     int n = g.size();
     if (!n)
     {

@@ -10,7 +10,7 @@ template <class T> struct Discrete
 
     Discrete() = default;
 
-    explicit Discrete(vector<T> v) : a(move(v))
+    Discrete(vector<T> v) : a(move(v))
     {
         // v 收集所有可能出现的值。
         sort(a.begin(), a.end());

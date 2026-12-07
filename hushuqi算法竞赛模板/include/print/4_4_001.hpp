@@ -4,7 +4,6 @@ using namespace std;
 
 template <int A = 26, char S = 'a'> struct PAM
 {
-    static_assert(A > 0 && (unsigned char)S + A <= 256);
     struct Node
     {
         array<int, A> ch{}; // ch[c] 是两侧各加字符 c 得到的回文节点，0 表示不存在。

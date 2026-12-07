@@ -1,6 +1,12 @@
 #include "../include/full/10_1_016.hpp"
 
-uint64_t slowMul(uint64_t a, uint64_t b)
+#ifdef TEMPLATE_PRINT_VARIANT
+using TestU64 = unsigned long long;
+#else
+using TestU64 = uint64_t;
+#endif
+
+TestU64 slowMul(TestU64 a, TestU64 b)
 {
     unsigned __int128 x = carrylessMul(a, b);
     unsigned __int128 p = ((unsigned __int128)1 << 64) | 0b11011;
@@ -11,16 +17,16 @@ uint64_t slowMul(uint64_t a, uint64_t b)
             x ^= p << (i - 64);
         }
     }
-    return (uint64_t)x;
+    return (TestU64)x;
 }
 
-vector<uint64_t> brute(const vector<uint64_t> &a, const vector<uint64_t> &b)
+vector<TestU64> brute(const vector<TestU64> &a, const vector<TestU64> &b)
 {
     if (a.empty() || b.empty())
     {
         return {};
     }
-    vector<uint64_t> c(a.size() + b.size() - 1);
+    vector<TestU64> c(a.size() + b.size() - 1);
     for (int i = 0; i < (int)a.size(); i++)
     {
         for (int j = 0; j < (int)b.size(); j++)
@@ -37,14 +43,14 @@ signed main()
     unsigned long long agg = 0;
     for (int i = 0; i < 10000; i++)
     {
-        uint64_t a = rng(), b = rng();
+        TestU64 a = rng(), b = rng();
         assert((GF64(a) * GF64(b)).val() == slowMul(a, b));
     }
     for (int tc = 0; tc < 80; tc++)
     {
         int n = tc == 0 ? 600 : rng() % 50 + 1;
         int m = tc == 0 ? 620 : rng() % 50 + 1;
-        vector<uint64_t> a(n), b(m);
+        vector<TestU64> a(n), b(m);
         for (auto &x : a)
         {
             x = rng();
@@ -61,7 +67,7 @@ signed main()
         }
     }
     {
-        vector<uint64_t> a(1025), b(1025);
+        vector<TestU64> a(1025), b(1025);
         for (auto &x : a)
         {
             x = rng();

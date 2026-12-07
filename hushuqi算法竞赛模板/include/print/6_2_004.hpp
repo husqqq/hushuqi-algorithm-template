@@ -4,7 +4,7 @@ using namespace std;
 
 #include "support/topic_common.hpp"
 
-class DsuOnTree
+struct DsuOnTree
 {
     // 成员变量：n 保存树的点数。
     int n;
@@ -76,8 +76,7 @@ class DsuOnTree
         }
     }
 
-  public:
-    explicit DsuOnTree(vector<vector<int>> tree) : n(tree.size()), tree(move(tree)), parent(n), size(n), heavy(n, -1)
+    DsuOnTree(vector<vector<int>> tree) : n(tree.size()), tree(move(tree)), parent(n), size(n), heavy(n, -1)
     {
         // 参数 tree 表示 树的邻接表；按邻接表构造 DSU on Tree 预处理对象，无返回值。
     }

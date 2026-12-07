@@ -6,7 +6,6 @@ template <class T, class Cmp = less<T>> void mergeSort(vector<T> &a, Cmp cmp = {
 {
     // a 是待排序数组，cmp 比较两个 const T& 并构成严格弱序；稳定排序后写回 a，无返回值。
     // 降序传 greater<T> 或反向比较器；不要用 <=，等价元素仍须先取左段。
-    assert(cmp_less_equal(a.size(), numeric_limits<int>::max()));
     vector<T> b;
     b.reserve(a.size());
     auto dfs = [&](auto &&self, int l, int r) -> void
@@ -41,16 +40,14 @@ template <class T> void radixSort(vector<T> &a)
 {
     // a 是非 bool、至多 64 位的整数数组；按自然升序稳定排序后写回 a，无返回值。
     // 降序可在排序后 reverse；整数相等时无可区分的附加记录，本接口不排序带载荷对象。
-    static_assert(is_integral_v<T> && !is_same_v<T, bool> && sizeof(T) <= 8);
-    assert(cmp_less_equal(a.size(), numeric_limits<int>::max()));
     if (a.size() < 2)
     {
         return;
     }
-    using U = make_unsigned_t<T>; // 无符号键用于定义移位；原值始终保存在 T 中。
-    constexpr int W = numeric_limits<U>::digits;
-    constexpr int D = min<int>(16, W), B = 1 << D;
-    constexpr U sign = is_signed_v<T> ? (U)1 << (W - 1) : 0;
+    int W = 8 * (int)sizeof(T);
+    int D = min<int>(16, W), B = 1 << D;
+    unsigned long long mask = W == 64 ? ~0ULL : (1ULL << W) - 1;
+    unsigned long long sign = T(-1) < 0 ? 1ULL << (W - 1) : 0;
     vector<T> b(a.size());
     vector<int> cnt(B);
     for (int sh = 0; sh < W; sh += D)
@@ -58,12 +55,12 @@ template <class T> void radixSort(vector<T> &a)
         fill(cnt.begin(), cnt.end(), 0);
         for (auto x : a)
         {
-            cnt[(((U)x ^ sign) >> sh) & (B - 1)]++;
+            cnt[((((unsigned long long)x & mask) ^ sign) >> sh) & (B - 1)]++;
         }
         partial_sum(cnt.begin(), cnt.end(), cnt.begin());
         for (auto it = a.rbegin(); it != a.rend(); it++)
         {
-            auto p = (((U)*it ^ sign) >> sh) & (B - 1);
+            auto p = ((((unsigned long long)*it & mask) ^ sign) >> sh) & (B - 1);
             b[--cnt[p]] = *it;
         }
         a.swap(b);
@@ -122,7 +119,7 @@ template <class T> struct Discrete
 
     Discrete() = default;
 
-    explicit Discrete(vector<T> v) : a(move(v))
+    Discrete(vector<T> v) : a(move(v))
     {
         // v 收集所有可能出现的值。
         sort(a.begin(), a.end());
@@ -370,7 +367,7 @@ template <class T> struct FracCascade
     vector<vector<T>> a;    // a 保存各层原始有序表。
     vector<vector<Item>> b; // b 保存采样合并后的增强表和桥指针。
 
-    explicit FracCascade(vector<vector<T>> src) : a(move(src)), b(a.size())
+    FracCascade(vector<vector<T>> src) : a(move(src)), b(a.size())
     {
         // src 是若干个按同一规则升序排列的静态表。
         for (auto &x : a)

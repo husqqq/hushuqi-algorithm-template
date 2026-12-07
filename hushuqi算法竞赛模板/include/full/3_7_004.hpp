@@ -2,7 +2,7 @@
 using namespace std;
 #define int long long
 
-template <class Dist = long long> class KDTree
+template <class Dist = long long> struct KDTree
 {
     // a[i] 是 {x,y,w}；t[u] 另存儿子、包围盒和子树权值和。
     vector<array<int, 3>> a;
@@ -118,8 +118,7 @@ template <class Dist = long long> class KDTree
         }
     }
 
-  public:
-    explicit KDTree(vector<array<int, 3>> a) : a(move(a))
+    KDTree(vector<array<int, 3>> a) : a(move(a))
     {
         t.reserve(this->a.size());
         rt = build(0, (int)this->a.size());
