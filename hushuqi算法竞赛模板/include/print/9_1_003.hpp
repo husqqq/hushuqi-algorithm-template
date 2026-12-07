@@ -166,7 +166,6 @@ template <class T, class Conv = NaivePolyMul<T>> struct FrobPower
         return matrixMul(matrixMul(p, x), ip);
     }
 
-private:
     static void trim(Poly &f)
     {
         // f 的系数按低次到高次排列；原地删除高次零项。

@@ -4,7 +4,7 @@ using namespace std;
 
 #include "../topic_common.hpp"
 
-template <int A = 26> class SqAM
+template <int A = 26> struct SqAM
 {
     // go[u][c] 是状态 u 读字符 c 后到达的最早后继，-1 表示不存在。
     vector<array<int, A>> go;
@@ -13,7 +13,6 @@ template <int A = 26> class SqAM
     // last[c] 是字符 c 最近一次出现的状态，-1 表示尚未出现。
     array<int, A> last;
 
-  public:
     SqAM()
     {
         // 建立只含空文本状态的子序列自动机。

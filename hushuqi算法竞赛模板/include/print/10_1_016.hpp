@@ -73,7 +73,7 @@ struct GF64
     unsigned long long x = 0; // 当前域元素的内部 Montgomery 式表示。
 
     GF64() = default;
-    explicit GF64(unsigned long long v) : x(reduce(carrylessMul(v, r2)))
+    GF64(unsigned long long v) : x(reduce(carrylessMul(v, r2)))
     {
         // v 是普通 64 位域元素表示；构造对应内部表示。
     }
@@ -234,15 +234,14 @@ struct GF64FFT
         }
     }
 
-    template <bool inverse = false>
-    void taylor(span<GF64> f)
+    void taylor(GF64 *f, int m, bool inverse = false)
     {
-        // f 是长度为 2 的幂的连续切片；完成正向或逆向 Taylor 基变换，无返回值。
-        for (int n = inverse ? 1 : f.size() / 4;
-             inverse ? n * 4 <= (int)f.size() : n >= 1;
+        // f 指向长度为 2 的幂 m 的连续数组；完成正向或逆向 Taylor 基变换，无返回值。
+        for (int n = inverse ? 1 : m / 4;
+             inverse ? n * 4 <= m : n >= 1;
              inverse ? n *= 2 : n /= 2)
         {
-            for (int s = 0; s < (int)f.size(); s += 4 * n)
+            for (int s = 0; s < m; s += 4 * n)
             {
                 for (int i = 0; i < n; i++)
                 {
@@ -254,11 +253,9 @@ struct GF64FFT
         }
     }
 
-    template <bool inverse = false>
-    void transform(span<GF64> f)
+    void transform(GF64 *f, int n, bool inverse = false)
     {
-        // f 是已由 prepare 覆盖的二次幂长度切片；原地完成加法 FFT 或逆变换。
-        int n = f.size();
+        // f 指向已由 prepare 覆盖的二次幂长度数组；原地完成加法 FFT 或逆变换。
         if (n == 1)
         {
             return;
@@ -270,18 +267,18 @@ struct GF64FFT
             f[1] = f[0] + f[1];
             return;
         }
-        span<GF64> u(cur.aux.data(), n / 2);
-        span<GF64> v(cur.aux.data() + n / 2, n / 2);
-        if constexpr (!inverse)
+        GF64 *u = cur.aux.data();
+        GF64 *v = cur.aux.data() + n / 2;
+        if (!inverse)
         {
-            taylor(f);
+            taylor(f, n);
             for (int i = 0; i < n / 2; i++)
             {
                 u[i] = f[2 * i];
                 v[i] = f[2 * i + 1];
             }
-            transform(u);
-            transform(v);
+            transform(u, n / 2);
+            transform(v, n / 2);
             for (int i = 0; i < n / 2; i++)
             {
                 GF64 a = u[i] + cur.sums[i] * v[i];
@@ -296,14 +293,14 @@ struct GF64FFT
                 v[i] = f[i] + f[n / 2 + i];
                 u[i] = f[i] + cur.sums[i] * v[i];
             }
-            transform<true>(u);
-            transform<true>(v);
+            transform(u, n / 2, true);
+            transform(v, n / 2, true);
             for (int i = 0; i < n / 2; i++)
             {
                 f[2 * i] = u[i];
                 f[2 * i + 1] = v[i];
             }
-            taylor<true>(f);
+            taylor(f, n, true);
         }
     }
 };
@@ -360,13 +357,13 @@ vector<unsigned long long> convGF64(const vector<unsigned long long> &x, const v
         b[i] = GF64(y[i]);
     }
     gf64FFT.prepare(lg);
-    gf64FFT.transform(span<GF64>(a));
-    gf64FFT.transform(span<GF64>(b));
+    gf64FFT.transform(a.data(), n);
+    gf64FFT.transform(b.data(), n);
     for (int i = 0; i < n; i++)
     {
         a[i] *= b[i];
     }
-    gf64FFT.transform<true>(span<GF64>(a));
+    gf64FFT.transform(a.data(), n, true);
     vector<unsigned long long> ans(need);
     for (int i = 0; i < need; i++)
     {

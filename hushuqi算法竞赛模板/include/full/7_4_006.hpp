@@ -1,7 +1,7 @@
 #pragma once
 #include "7_1_001.hpp"
 
-class PowerTower
+struct PowerTower
 {
     struct Enc
     {
@@ -130,7 +130,6 @@ class PowerTower
         return {rem, large};
     }
 
-  public:
     static long long eval(long long base, long long height, long long mod)
     {
         // 返回 height 层 base 幂塔对 mod 的最小非负余数。

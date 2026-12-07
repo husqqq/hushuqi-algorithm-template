@@ -2,13 +2,12 @@
 
 #include "8_2_016.hpp"
 
-class Stirling2P : public SmallPComb
+struct Stirling2P : SmallPComb
 {
     // s[i][j] 是第二类 Stirling 数 S(i,j) mod p，其中 0<=j<=i<p。
     vector<vector<int32_t>> s;
 
-  public:
-    explicit Stirling2P(int p) : SmallPComb(p), s(p)
+    Stirling2P(int p) : SmallPComb(p), s(p)
     {
         // p 是小素数；建立第二类低位表与 Lucas 表。
         s[0] = {1};

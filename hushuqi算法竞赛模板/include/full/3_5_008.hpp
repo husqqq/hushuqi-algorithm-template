@@ -4,7 +4,7 @@ using namespace std;
 
 #include "../topic_common.hpp"
 
-template <class T, class Compare = less<T>> class LeftistHeap
+template <class T, class Compare = less<T>> struct LeftistHeap
 {
     struct Node
     {
@@ -17,7 +17,6 @@ template <class T, class Compare = less<T>> class LeftistHeap
     Compare cmp;
     vector<Node> t{{T{}, 0, 0, 0}};
 
-  public:
     int makeHeap(const T &x)
     {
         // x 是键值；新建零路径长为 1 的单点堆并返回根编号。

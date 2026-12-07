@@ -4,7 +4,6 @@ using namespace std;
 
 template <uint32_t mod> struct LinearMint
 {
-    static_assert(mod > 1 && mod < (1U << 30) && (mod & 1));
     using M = LinearMint;
     uint32_t a = 0;
 

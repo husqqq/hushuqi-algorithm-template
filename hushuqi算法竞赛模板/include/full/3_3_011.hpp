@@ -63,7 +63,6 @@ struct SegBeats
         return max(1, 0, n, l, r);
     }
 
-  private:
     static Node merge(const Node &a, const Node &b)
     {
         // a、b 是相邻区间节点；返回合并后的 Beats 信息。

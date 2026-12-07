@@ -2,7 +2,7 @@
 using namespace std;
 #define int long long
 
-class RangeMode
+struct RangeMode
 {
     int n, B, m; // n 是序列长度，B 是块长，m 是块数。
     // a 是离散值，val 是原值，rk[i] 是 i 在 pos[a[i]] 中的秩。
@@ -24,8 +24,7 @@ class RangeMode
         }
     }
 
-  public:
-    explicit RangeMode(vector<int> x) : n(x.size())
+    RangeMode(vector<int> x) : n(x.size())
     {
         // x 是静态数组；完成离散化、出现秩与整块众数预处理。
         val = x;

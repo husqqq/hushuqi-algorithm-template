@@ -3,7 +3,7 @@
 #include "support/base.hpp"
 
 template <class Acc = long long>
-class TreePathSum
+struct TreePathSum
 {
     // n 保存点数，ti 保存 DFS 序计数器。
     int n, ti = 0;
@@ -73,7 +73,6 @@ class TreePathSum
         return ans;
     }
 
-  public:
     TreePathSum(const vector<vector<int>> &g, const vector<Acc> &a, int root = 0)
         : n(g.size()), g(g), fa(n, -1), dep(n), siz(n), son(n, -1), top(n), in(n), val(a), bit(n + 1)
     {
@@ -124,7 +123,7 @@ class TreePathSum
 };
 
 template <class Acc = long long>
-class LinkCutTree
+struct LinkCutTree
 {
     struct Node
     {
@@ -248,7 +247,6 @@ class LinkCutTree
         return x;
     }
 
-  public:
     LinkCutTree(const vector<Acc> &a = {}) : t(a.size() + 1)
     {
         // a 是各节点初始点权；建立 n 个互不连通的节点，无返回值。
@@ -318,7 +316,7 @@ class LinkCutTree
 };
 
 template <class Acc = long long>
-class SubtreeLCT
+struct SubtreeLCT
 {
     struct Node
     {
@@ -445,7 +443,6 @@ class SubtreeLCT
         return x;
     }
 
-  public:
     SubtreeLCT(const vector<Acc> &a = {}) : t(a.size() + 1)
     {
         // a 是各点初始权值；建立 n 个互不连通节点，无返回值。
@@ -517,7 +514,7 @@ class SubtreeLCT
     }
 };
 
-class OnlineBridge
+struct OnlineBridge
 {
     // d2、dc 分别保存边双代表元和连通块代表元。
     vector<int> d2, dc;
@@ -607,7 +604,6 @@ class OnlineBridge
         }
     }
 
-  public:
     OnlineBridge(int n) : d2(n), dc(n), fa(n, -1), siz(n, 1), vis(n)
     {
         // n 是固定点数；建立没有边的无向图，无返回值。
@@ -648,7 +644,7 @@ class OnlineBridge
     }
 };
 
-class DynamicCut
+struct DynamicCut
 {
     // n 保存固定点数。
     int n;
@@ -656,7 +652,6 @@ class DynamicCut
     vector<array<int, 2>> e;
     vector<char> on;
 
-  public:
     DynamicCut(int n) : n(n)
     {
         // n 是固定点数；建立空无向图，无返回值。
@@ -752,7 +747,7 @@ class DynamicCut
     }
 };
 
-class GlobalTree
+struct GlobalTree
 {
     // n 保存点数，root 保存全局平衡树根。
     int n, root;
@@ -836,7 +831,6 @@ class GlobalTree
         return buildSeq(v, pre, 0, v.size() - 1);
     }
 
-  public:
     GlobalTree(const vector<vector<int>> &g, int rt = 0)
         : n(g.size()), root(-1), g(g), pa(n, -1), siz(n), son(n, -1), ch(n, array<int, 2>{-1, -1}), fa(n, -1)
     {
@@ -878,7 +872,7 @@ class GlobalTree
 };
 
 template <class Acc = long long>
-class DynamicMWIS
+struct DynamicMWIS
 {
     struct Mat
     {
@@ -984,7 +978,6 @@ class DynamicMWIS
         pull(u);
     }
 
-  public:
     DynamicMWIS(const vector<vector<int>> &tree, const vector<Acc> &w, int root = 0)
         : tr(tree, root), ch(tr.children()), fa(tr.parents()), son(tr.heavy()), pa(tr.parTree()), w(w), g(w.size()),
           s(w.size()), tree(tree)

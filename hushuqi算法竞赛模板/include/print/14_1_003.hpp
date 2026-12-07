@@ -12,7 +12,6 @@ struct Expr
     vector<Node> a; // 后序排列的语法树节点；孩子编号小于父节点编号，仅读取。
     int rt = -1;    // 根编号；未成功解析时为 -1。
 
-private:
     string s;  // 当前中缀表达式。
     int p = 0; // 下一个待读字符的位置。
 
@@ -98,7 +97,6 @@ private:
         return x;
     }
 
-public:
     bool parse(const string &t)
     {
         // t 是中缀表达式；成功时保存 a、rt 并返回 true，语法错误时清空树并返回 false。

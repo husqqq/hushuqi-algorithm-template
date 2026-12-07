@@ -8,7 +8,6 @@ vector<long double> quadRoots(long double a, long double b, long double c)
 {
     // a、b、c 是有限实系数；返回升序实根，近重根合并；无实根或恒等式返回空表。
     // 要求返回的实根有限；小于最小可表示量的根可能舍入为零，不保证判别式近零时的根数。
-    static_assert(numeric_limits<long double>::radix == 2);
     assert(isfinite(a) && isfinite(b) && isfinite(c));
     if (a == 0) return b == 0 ? vector<long double>{} : vector<long double>{-c / b};
     if (c == 0)

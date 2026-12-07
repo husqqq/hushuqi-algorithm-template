@@ -44,7 +44,6 @@ template <class T, class F> struct ST
 template <class T, class F, int B = 16> struct BlockST
 {
     // 与 ST 相同，最小/最大只切换 f；不要改重叠块的查询结构。
-    static_assert(B > 0);
 
     // n 是原数组长度，m 是块数；f 按从左到右的顺序合并。
     int n = 0, m = 0;

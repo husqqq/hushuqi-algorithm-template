@@ -4,7 +4,7 @@
 using namespace std;
 #define int long long
 
-class EdgeBCC
+struct EdgeBCC
 {
     int n, ti = 0;
     vector<array<int, 2>> ed;
@@ -38,7 +38,6 @@ class EdgeBCC
         }
     }
 
-  public:
     EdgeBCC(int n) : n(n), g(n), dfn(n), low(n)
     {
         // n 是点数；构造一张无边图。

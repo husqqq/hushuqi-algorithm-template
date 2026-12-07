@@ -4,7 +4,7 @@ using namespace std;
 
 #include "support/topic_common.hpp"
 
-class BitVec
+struct BitVec
 {
     // n 是逻辑位数，words 按低位到高位保存 64 位块。
     int n = 0;
@@ -19,8 +19,7 @@ class BitVec
         }
     }
 
-  public:
-    explicit BitVec(int n = 0) : n(n)
+    BitVec(int n = 0) : n(n)
     {
         // n 是逻辑位数；初值全为零。
         assert(n >= 0); // 调试检查，可删
@@ -58,7 +57,7 @@ class BitVec
     void setAll()
     {
         // 把全部有效位设为一。
-        ranges::fill(words, ~0ULL);
+        fill(words.begin(), words.end(), ~0ULL);
         if (!words.empty())
         {
             trim();
@@ -68,7 +67,7 @@ class BitVec
     void resetAll()
     {
         // 把全部位清零。
-        ranges::fill(words, 0);
+        fill(words.begin(), words.end(), 0);
     }
 
     int count() const

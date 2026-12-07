@@ -4,7 +4,7 @@
 using namespace std;
 #define int long long
 
-class HopcroftKarp
+struct HopcroftKarp
 {
     // nl、nr 是左右部点数，g 是从左部出发的邻接表。
     int nl, nr;
@@ -70,7 +70,6 @@ class HopcroftKarp
         return false;
     }
 
-  public:
     HopcroftKarp(int nl, int nr)
         : nl(nl), nr(nr), g(nl), ml(nl, -1), mr(nr, -1), dep(nl), it(nl), que(nl)
     {

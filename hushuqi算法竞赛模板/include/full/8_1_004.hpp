@@ -41,7 +41,7 @@ struct BinomMod
     vector<PP> a;
     vector<int> coef; // coef[i] 是第 i 个质数幂分量的固定 CRT 重建系数。
 
-    explicit BinomMod(int mod) : mod(mod)
+    BinomMod(int mod) : mod(mod)
     {
         // mod 是正模数且每个质数幂分量不超过 5e6；分解 mod 并建立单位阶乘表。
         assert(mod > 0); // 调试检查，可删。

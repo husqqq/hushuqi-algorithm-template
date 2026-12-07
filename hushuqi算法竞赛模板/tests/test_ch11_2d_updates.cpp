@@ -119,24 +119,24 @@ signed main()
 
     C inv{{0, 0}, 2};
     auto lineCircle = invertLine(Line<Real>{{1, -2}, {1, 2}}, inv);
-    assert(holds_alternative<C>(lineCircle));
-    C lc = get<C>(lineCircle);
+    assert(!lineCircle.isLine);
+    C lc = lineCircle.circle;
     assert(eq(lc.o, P{2, 0}) && eq(lc.r, 2));
     auto sameLine = invertLine(Line<Real>{{-2, 0}, {3, 0}}, inv);
-    assert(holds_alternative<Line<Real>>(sameLine));
-    assert(side(get<Line<Real>>(sameLine), P{10, 0}) == 0);
+    assert(sameLine.isLine);
+    assert(side(sameLine.line, P{10, 0}) == 0);
     auto regularCircle = invertCircle(C{{3, 0}, 1}, inv);
-    assert(regularCircle && holds_alternative<C>(*regularCircle));
-    assert(eq(get<C>(*regularCircle).o, P{1.5L, 0}) && eq(get<C>(*regularCircle).r, 0.5L));
+    assert(regularCircle && !regularCircle->isLine);
+    assert(eq(regularCircle->circle.o, P{1.5L, 0}) && eq(regularCircle->circle.r, 0.5L));
     auto throughCenter = invertCircle(C{{2, 0}, 2}, inv);
-    assert(throughCenter && holds_alternative<Line<Real>>(*throughCenter));
-    assert(side(get<Line<Real>>(*throughCenter), P{1, 5}) == 0);
+    assert(throughCenter && throughCenter->isLine);
+    assert(side(throughCenter->line, P{1, 5}) == 0);
     auto concentric = invertCircle(C{{0, 0}, 1}, inv);
-    assert(concentric && holds_alternative<C>(*concentric));
-    assert(eq(get<C>(*concentric).o, P{}) && eq(get<C>(*concentric).r, 4));
+    assert(concentric && !concentric->isLine);
+    assert(eq(concentric->circle.o, P{}) && eq(concentric->circle.r, 4));
     auto pointCircle = invertCircle(C{{4, 0}, 0}, inv);
-    assert(pointCircle && holds_alternative<C>(*pointCircle));
-    assert(eq(get<C>(*pointCircle).o, P{1, 0}) && eq(get<C>(*pointCircle).r, 0));
+    assert(pointCircle && !pointCircle->isLine);
+    assert(eq(pointCircle->circle.o, P{1, 0}) && eq(pointCircle->circle.r, 0));
     assert(!invertCircle(C{{0, 0}, 0}, inv));
 
     const Real pi = acosl(-1);

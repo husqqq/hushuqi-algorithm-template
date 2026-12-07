@@ -75,9 +75,8 @@ struct NegPath
     vector<char> negInf;
 };
 
-class NegSolver
+struct NegSolver
 {
-private:
     struct TreeNode
     {
         int parent = -1, depth = 0;
@@ -156,7 +155,6 @@ private:
         }
     }
 
-public:
     // n 是顶点数，edges 是 0 下标有向边，source 是源点；返回有限距离及负无穷标记。
     NegPath solve(int n_, const vector<NegEdge> &edges_, int source)
     {

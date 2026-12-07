@@ -45,8 +45,6 @@ struct FastInput
     template <class T> bool read(T &x)
     {
         // 题面保证整数能由 T 表示；EOF 或格式错误返回 false
-        static_assert(is_integral_v<T> && !is_same_v<remove_cv_t<T>, bool>);
-        using U = make_unsigned_t<T>;
         auto c = get();
         while (c && c <= ' ')
         {
@@ -65,23 +63,19 @@ struct FastInput
         {
             return false;
         }
-        U v = 0;
+        unsigned long long v = 0;
         while ('0' <= c && c <= '9')
         {
-            v = v * 10 + (U)(c - '0');
+            v = v * 10 + (unsigned long long)(c - '0');
             c = get();
         }
-        if constexpr (is_unsigned_v<T>)
+        if (neg)
         {
-            if (neg)
+            if (T(-1) > 0)
             {
                 return false;
             }
-            x = (T)v;
-        }
-        else if (neg)
-        {
-            x = (T)(U(0) - v);
+            x = (T)(0ULL - v);
         }
         else
         {
@@ -194,7 +188,6 @@ struct i128
         return hi || lo;
     }
 
-private:
     i128(unsigned long long h, unsigned long long l) : hi(h), lo(l)
     {
         // h、l 是已经计算好的高、低 64 位补码
@@ -221,7 +214,6 @@ private:
         return a1 * b1 + (x >> 32) + (y >> 32) + (mid >> 32);
     }
 
-public:
     friend i128 operator-(i128 x)
     {
         // 返回 x 的 128 位补码相反数
@@ -250,7 +242,6 @@ public:
                     a.lo * b.lo);
     }
 
-private:
     static pair<i128, i128> divU(i128 n, i128 d)
     {
         // n、d 按无符号解释且 d 非零；返回商与余数
@@ -294,7 +285,6 @@ private:
         return {q, r};
     }
 
-public:
     friend i128 operator/(i128 a, i128 b)
     {
         // 返回 a/b 向零取整的商

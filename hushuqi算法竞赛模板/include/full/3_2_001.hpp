@@ -87,7 +87,7 @@ template <class T> struct FastBIT
         init(n);
     }
 
-    explicit FastBIT(const vector<T> &v)
+    FastBIT(const vector<T> &v)
     {
         init(v.size());
         vector<T> pre(n + 1);

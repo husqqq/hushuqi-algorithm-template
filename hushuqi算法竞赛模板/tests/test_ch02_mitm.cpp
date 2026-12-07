@@ -86,14 +86,5 @@ signed main()
                             (__int128)numeric_limits<int>::max() * 2);
     assert(wide && wide->sum == (__int128)numeric_limits<int>::max() * 2
            && wide->indices == vector<int>({0, 1}));
-    bool rejected = false;
-    try
-    {
-        mitm::bound(vector<int>(47), 0);
-    }
-    catch (const length_error &)
-    {
-        rejected = true;
-    }
-    assert(rejected);
+    assert(!mitm::bound(vector<int>(47), 0));
 }

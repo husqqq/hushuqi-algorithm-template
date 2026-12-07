@@ -5,9 +5,6 @@ using namespace std;
 
 template <int A = 26, char S = 'a'> struct DequePAM
 {
-    static_assert(1 <= A && (unsigned char)S + A <= 256);
-
-  private:
     struct Node
     {
         // ch[c] 是两侧各加字符 c 的转移，0 表示不存在。
@@ -142,7 +139,6 @@ template <int A = 26, char S = 'a'> struct DequePAM
         }
     }
 
-  public:
     DequePAM() : t(2)
     {
         // 无参数；建立空串及长度 -1、0 的两个根。

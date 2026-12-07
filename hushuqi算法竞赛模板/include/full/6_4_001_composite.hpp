@@ -2,15 +2,13 @@
 
 #include "../base.hpp"
 
-template <long long P> class DynPathComp
+template <long long P> struct DynPathComp
 {
-public:
     struct Func
     {
         long long a = 1, b = 0; // 表示一次函数 a*x+b（模 P）。
     };
 
-private:
     struct Node
     {
         int p = 0, ch[2]{};
@@ -115,8 +113,7 @@ private:
         return x;
     }
 
-public:
-    explicit DynPathComp(const vector<Func> &f = {}) : t(f.size() + 1)
+    DynPathComp(const vector<Func> &f = {}) : t(f.size() + 1)
     {
         // f[u] 是点 u 的初始函数。
         t[0].val = t[0].fw = t[0].bw = {};

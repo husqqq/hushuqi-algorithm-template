@@ -97,7 +97,6 @@ struct LCARMQ
         return st.query(l, r + 1).second;
     }
 
-  private:
     LCARMQ(pair<vector<int>, vector<pair<int, int>>> p) : first(move(p.first)), st(p.second, MinDepth{})
     {
         // 参数 p 表示 当前辅助树节点；按欧拉序位置建立 RMQ 型 LCA 对象，无返回值。

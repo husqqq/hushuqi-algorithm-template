@@ -45,8 +45,6 @@ struct FastCostFlow
     {
         // n 是点数；构造一张空网络。
         assert(n >= 0); // 调试检查，可删。
-        static_assert(numeric_limits<Cap>::is_signed);
-        static_assert(numeric_limits<Cost>::is_signed);
     }
 
     void add(int32_t u, int32_t v, Cap cap, Cost cost)

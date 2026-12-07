@@ -64,7 +64,7 @@ signed main()
     late.init(0);
     late.apply(0, 0, Tag{hi});
     verify(late, {}, 0, 0, 0);
-    late.init(3);
+    late.init(3, MinInfo(0));
     check(late.query(0, 3).mn == 0);
     late.apply(0, 3, Tag{3000000000LL});
     check(late.query(0, 3).mn == 3000000000LL);

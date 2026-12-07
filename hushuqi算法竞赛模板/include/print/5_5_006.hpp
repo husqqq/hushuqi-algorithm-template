@@ -36,11 +36,11 @@ GeometricMST chebyMST(const vector<CP> &input)
     vector<Edge> e;
     for (int dir = 0; dir < 4; ++dir)
     {
-        ranges::sort(p,
-                     [](const Point &a, const Point &b)
-                     {
-                         return a.x + a.y != b.x + b.y ? a.x + a.y < b.x + b.y : a.x < b.x;
-                     });
+        sort(p.begin(), p.end(),
+             [](const Point &a, const Point &b)
+             {
+                 return a.x + a.y != b.x + b.y ? a.x + a.y < b.x + b.y : a.x < b.x;
+             });
         map<__int128, int> sweep;
         for (int i = 0; i < n; ++i)
         {
@@ -78,12 +78,11 @@ GeometricMST chebyMST(const vector<CP> &input)
             }
         }
     }
-    ranges::sort(e,
-                 {},
-                 [](const Edge &a)
-                 {
-                     return a.w;
-                 });
+    sort(e.begin(), e.end(),
+         [](const Edge &a, const Edge &b)
+         {
+             return a.w < b.w;
+         });
     DSU d(n);
     GeometricMST ans;
     for (auto [w, u, v] : e)

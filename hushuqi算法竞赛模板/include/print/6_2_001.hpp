@@ -5,10 +5,8 @@ using namespace std;
 #define int long long
 
 template <class Dist = long long>
-class CentPairs
+struct CentPairs
 {
-    static_assert(numeric_limits<Dist>::is_integer && numeric_limits<Dist>::is_signed &&
-                  sizeof(Dist) >= sizeof(long long));
     int n;
     vector<vector<array<int, 2>>> g;
     vector<int> siz, par;
@@ -120,7 +118,6 @@ class CentPairs
         return ans;
     }
 
-  public:
     CentPairs(const vector<vector<array<int, 2>>> &g) : n(g.size()), g(g), siz(n), par(n), ban(n)
     {
     }

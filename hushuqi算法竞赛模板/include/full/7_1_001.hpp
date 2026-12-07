@@ -258,14 +258,11 @@ vector<int> batchInv(const vector<int> &a, int mod)
     return ans;
 }
 
-template <int Mod> class InvTable
+template <int Mod> struct InvTable
 {
-private:
-    static_assert(Mod == 998244353);
     static const vector<pair<uint16_t, uint16_t>> frac;
     static const vector<uint32_t> small;
 
-public:
     // x 是 1<=x<Mod 的非零余数；返回 x 在模 Mod 下的乘法逆元。
     static int get(int x)
     {

@@ -30,13 +30,13 @@ template <class T> struct RangeFenwick
         return res;
     }
 
-    explicit RangeFenwick(int n = 0) : n(n), bit0(n + 1), bit1(n + 1)
+    RangeFenwick(int n = 0) : n(n), bit0(n + 1), bit1(n + 1)
     {
         // n 是数组长度；初值全为零。
         assert(n >= 0); // 调试检查，可删
     }
 
-    explicit RangeFenwick(const vector<T> &a) : RangeFenwick((int)a.size())
+    RangeFenwick(const vector<T> &a) : RangeFenwick((int)a.size())
     {
         // a 是初始数组；逐点加入其初值。
         for (int i = 0; i < n; ++i)

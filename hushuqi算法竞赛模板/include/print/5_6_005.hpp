@@ -17,8 +17,6 @@ template<class Acc = long long>
 optional<Assignment<Acc>> assignment(const vector<vector<long long>> &a, bool mx = false)
 {
     // a 是权值矩阵，mx 表示求最大权；返回最优完备匹配，不存在时返回空。
-    static_assert(numeric_limits<Acc>::is_integer && numeric_limits<Acc>::is_signed &&
-                  sizeof(Acc) >= sizeof(long long));
     int n = a.size(), m = n ? a[0].size() : 0;
     for (const auto &row : a)
     {
@@ -31,21 +29,21 @@ optional<Assignment<Acc>> assignment(const vector<vector<long long>> &a, bool mx
     {
         return nullopt;
     }
-    auto add = []<class T>(T x, T y) -> optional<T>
+    auto add = [](Acc x, Acc y) -> optional<Acc>
     {
         // x、y 是同类型整数；和超出该类型范围时返回空。
-        if ((y > 0 && x > numeric_limits<T>::max() - y) ||
-            (y < 0 && x < numeric_limits<T>::min() - y))
+        if ((y > 0 && x > numeric_limits<Acc>::max() - y) ||
+            (y < 0 && x < numeric_limits<Acc>::min() - y))
         {
             return nullopt;
         }
         return x + y;
     };
-    auto sub = []<class T>(T x, T y) -> optional<T>
+    auto sub = [](Acc x, Acc y) -> optional<Acc>
     {
         // x、y 是同类型整数；差超出该类型范围时返回空。
-        if ((y > 0 && x < numeric_limits<T>::min() + y) ||
-            (y < 0 && x > numeric_limits<T>::max() + y))
+        if ((y > 0 && x < numeric_limits<Acc>::min() + y) ||
+            (y < 0 && x > numeric_limits<Acc>::max() + y))
         {
             return nullopt;
         }

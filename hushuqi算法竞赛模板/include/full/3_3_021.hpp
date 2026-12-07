@@ -1,7 +1,7 @@
 #pragma once
 #include "3_3_003.hpp"
 
-template <class T> class SparseAffSeg
+template <class T> struct SparseAffSeg
 {
     struct Node
     {
@@ -125,7 +125,6 @@ template <class T> class SparseAffSeg
              + sum(t[p].r, m, r, ql, qr, next);
     }
 
-  public:
     SparseAffSeg(long long lo, long long hi) : lo(lo), hi(hi)
     {
         // lo、hi 是非空半开整数值域；初始所有位置为零。

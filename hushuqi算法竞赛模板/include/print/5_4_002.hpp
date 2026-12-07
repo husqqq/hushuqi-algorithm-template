@@ -4,7 +4,7 @@
 using namespace std;
 #define int long long
 
-class Kosaraju2SAT
+struct Kosaraju2SAT
 {
     // n 是变量数，g、rg 是文字蕴含图及其反图。
     int n;
@@ -17,7 +17,6 @@ class Kosaraju2SAT
         rg[v].push_back(u);
     }
 
-  public:
     Kosaraju2SAT(int n) : n(n), g(2 * n), rg(2 * n)
     {
         // n 是变量数；构造没有子句的 2-SAT，无返回值。

@@ -4,9 +4,8 @@
 using namespace std;
 #define int long long
 
-class SmallPComb
+struct SmallPComb
 {
-  protected:
     // p 是小素数，c[i][j] 是 C(i,j) mod p，其中 0<=j<=i<p。
     int p;
     vector<vector<int32_t>> c;
@@ -34,8 +33,7 @@ class SmallPComb
         return ans;
     }
 
-  public:
-    explicit SmallPComb(int p) : p(p)
+    SmallPComb(int p) : p(p)
     {
         // p 是可承担 O(p^2) 表的素数；建立一位 Lucas 所需的 Pascal 三角。
         assert(2 <= p && p <= numeric_limits<int32_t>::max()); // 调试检查，可删。
@@ -61,13 +59,12 @@ class SmallPComb
     }
 };
 
-class Stirling1P : public SmallPComb
+struct Stirling1P : SmallPComb
 {
     // s[i][j] 是有符号第一类 Stirling 数 s(i,j) mod p，其中 0<=j<=i<p。
     vector<vector<int32_t>> s;
 
-  public:
-    explicit Stirling1P(int p) : SmallPComb(p), s(p)
+    Stirling1P(int p) : SmallPComb(p), s(p)
     {
         // p 是小素数；建立第一类低位表与 Lucas 表。
         s[0] = {1};

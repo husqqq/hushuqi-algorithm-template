@@ -17,7 +17,6 @@ struct SearchInfo
     long long mx = numeric_limits<long long>::lowest();
     SearchInfo() = default;
     SearchInfo(long long x) : mx(x) {}
-    static SearchInfo identity() { return SearchInfo(); }
     void apply(const SearchTag &t) { mx += t.add; }
     friend SearchInfo operator+(SearchInfo a, SearchInfo b)
     {
@@ -28,14 +27,9 @@ struct SearchInfo
 struct DefaultInfo
 {
     long long sum = 0;
-    int len = 1;
+    int len = 0;
     DefaultInfo() = default;
-    static DefaultInfo identity()
-    {
-        DefaultInfo c;
-        c.len = 0;
-        return c;
-    }
+    DefaultInfo(long long x) : sum(x), len(1) {}
     void apply(const DefaultTag &t) { sum += t.add * len; }
     friend DefaultInfo operator+(DefaultInfo a, DefaultInfo b)
     {
@@ -48,7 +42,7 @@ struct DefaultInfo
 
 signed main()
 {
-    LazySeg<Info, Tag> st(4);
+    LazySeg<Info, Tag> st(4, Info(0));
     assert(st.query(0, 4).sum == 0 && st.query(0, 4).len == 4);
     st.apply(0, 4, Tag{3});
     assert(st.query(0, 4).sum == 12);
@@ -71,7 +65,7 @@ signed main()
     empty.apply(0, 0, Tag{7});
     assert(empty.query(0, 0).len == 0);
 
-    LazySeg<DefaultInfo, DefaultTag> defaults(3);
+    LazySeg<DefaultInfo, DefaultTag> defaults(3, DefaultInfo(0));
     defaults.apply(0, 3, DefaultTag{2});
     assert(defaults.query(0, 3).sum == 6);
     cout << "OK\n";

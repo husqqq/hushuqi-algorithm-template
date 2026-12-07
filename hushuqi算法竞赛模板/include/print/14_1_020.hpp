@@ -18,12 +18,12 @@ struct Decimal
         // x 是 64 位整数；构造同值十进制数。
     }
 
-    explicit Decimal(const BigInt &x) : man(x)
+    Decimal(const BigInt &x) : man(x)
     {
         // x 是任意精度整数；构造同值十进制数。
     }
 
-    explicit Decimal(const string &s)
+    Decimal(const string &s)
     {
         // s 是带可选正负号和小数点的十进制串；构造按当前精度舍入后的十进制数。
         assign(s);
@@ -359,7 +359,6 @@ struct Decimal
         return in;
     }
 
-  private:
     static BigInt absInt(BigInt x)
     {
         // x 是任意精度整数；返回其绝对值。

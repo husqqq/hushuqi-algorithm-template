@@ -5,7 +5,7 @@ using namespace std;
 #define int long long
 
 template<class Dist = long long>
-class IntGraph
+struct IntGraph
 {
     // n 是原始点数，g 是含辅助点的带权有向图。
     int n;
@@ -80,7 +80,6 @@ class IntGraph
         rangePoint(p << 1 | 1, m, r, ql, qr, v, w);
     }
 
-  public:
     IntGraph(int n) : n(n), g(n), out(4 * n), in(4 * n)
     {
         // n 是正的原始点数；建立区间图辅助节点。

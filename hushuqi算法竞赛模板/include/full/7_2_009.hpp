@@ -1,7 +1,7 @@
 #pragma once
 #include "7_1_001.hpp"
 
-class PPFactorial
+struct PPFactorial
 {
     int p; // 质数底
     int e; // 模数中的质数指数
@@ -20,7 +20,6 @@ class PPFactorial
         return mulMod(z, unitFact(n / p), mod);
     }
 
-  public:
     PPFactorial(int p, int e) : p(p), e(e)
     {
         // p 是质数，e 是正指数；预处理模 p^e 的单位前缀积。

@@ -7,8 +7,6 @@ using namespace std;
 template <class W = long long>
 struct WBlossom
 {
-    static_assert(numeric_limits<W>::is_integer && numeric_limits<W>::is_signed);
-
     struct Edge
     {
         int u = 0, v = 0; // u、v 是边在当前收缩图中的两个端点。
@@ -25,7 +23,7 @@ struct WBlossom
     vector<vector<int>> base;        // base[x][v] 是花朵 x 内含原点 v 的直接子块。
     vector<vector<int>> adj;         // 原图正权邻接表；BFS 只扫描实际存在的边。
 
-    explicit WBlossom(int n)
+    WBlossom(int n)
         : n(n), m(n), e(2 * n + 5, vector<Edge>(2 * n + 5)),
           lab(2 * n + 5), link(2 * n + 5), slack(2 * n + 5),
           state(2 * n + 5), rep(2 * n + 5), fa(2 * n + 5), seen(2 * n + 5),

@@ -6,7 +6,6 @@ using namespace std;
 
 template <int A = 26, char S = 'a'> struct SAM
 {
-    static_assert(A > 0 && (unsigned char)S + A <= 256);
     struct Node
     {
         array<int, A> next{}; // next[c] 是字符 c 的转移，0 表示不存在（根没有入边）。

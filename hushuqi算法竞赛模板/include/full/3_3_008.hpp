@@ -77,7 +77,6 @@ struct PerSeg
         return l;
     }
 
-  private:
     int clone(int p)
     {
         // p 是旧节点编号；复制它并返回新节点编号。

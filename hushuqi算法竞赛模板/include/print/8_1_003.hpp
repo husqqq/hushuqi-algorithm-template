@@ -62,12 +62,11 @@ int lucas(int n, int k, int p)
     return ans;
 }
 
-class PrimeBinom
+struct PrimeBinom
 {
     int p;
     vector<int> fac, ifac;
 
-  public:
     PrimeBinom(int p, int maxN) : p(p)
     {
         // p 是素数，maxN 是本批查询最大 n；预处理 Lucas 所需低位阶乘。

@@ -444,7 +444,7 @@ struct TreeMo
     vector<vector<int>> up;        // up[k][u] 是顶点 u 的第 2^k 级祖先。
     vector<array<int, 4>> qs;      // 每项是 {欧拉左端、欧拉右端、额外 LCA、答案编号}。
 
-    explicit TreeMo(int m) : n(m), g(m), col(m), st(m), ed(m), dep(m)
+    TreeMo(int m) : n(m), g(m), col(m), st(m), ed(m), dep(m)
     {
         // m 是非空树的顶点数。
         assert(m > 0); // 调试检查，可删

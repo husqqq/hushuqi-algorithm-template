@@ -13,7 +13,7 @@ struct LDLT
     // valid 表示构造时是否成功完成无主元交换的分解。
     bool valid;
 
-    explicit LDLT(const vector<vector<long double>> &a, long double tol = 1E-12L)
+    LDLT(const vector<vector<long double>> &a, long double tol = 1E-12L)
         : l(a.size(), vector<long double>(a.size())), d(a.size()), eps(tol), valid(true)
     {
         // a 是方阵且应对称，tol 是非负的对称性与枢轴判定容差；保存 A 的 LDL^T 分解。

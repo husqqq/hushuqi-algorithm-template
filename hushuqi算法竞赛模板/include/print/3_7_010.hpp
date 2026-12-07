@@ -4,12 +4,10 @@
 using namespace std;
 #define int long long
 
-template <class T, class C = T> class SegLiChao
+template <class T, class C = T> struct SegLiChao
 {
     // 当前实现维护最小值。改最大值可直接反向所有优劣比较并把空值改为负无穷，
     // 或在系数与函数值能安全取反时对每条线取反后复用本实现，查询非空结果再取反。
-  public:
-    static_assert(is_floating_point_v<T> || (is_integral_v<T> && is_signed_v<T>));
 
     struct Line
     {
@@ -23,7 +21,6 @@ template <class T, class C = T> class SegLiChao
         }
     };
 
-  private:
     // xs 是全部允许查询的横坐标，tr[p] 是节点 p 上在中点占优且整段有效的直线。
     vector<T> xs;
     vector<optional<Line>> tr;
@@ -74,7 +71,6 @@ template <class T, class C = T> class SegLiChao
         addSegment(p << 1 | 1, m, r, ql, qr, f);
     }
 
-  public:
     SegLiChao(vector<T> xs) : xs(move(xs))
     {
         // xs 是全部可能查询的横坐标；排序去重并建立最小值线段李超树。

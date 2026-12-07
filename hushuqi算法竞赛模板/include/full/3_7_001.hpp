@@ -4,12 +4,10 @@ using namespace std;
 
 #include "../topic_common.hpp"
 
-template <class T, class C = T> class LiChao
+template <class T, class C = T> struct LiChao
 {
     // 当前实现维护最小值。改成最大值有两种等价方式：反向所有优劣比较并把空值改为负无穷，
     // 或在 k、b 与函数值都能安全取反时插入 {-k,-b}，再把非空结果取反。
-  public:
-    static_assert(is_floating_point_v<T> || (is_integral_v<T> && is_signed_v<T>));
 
     struct Line
     {
@@ -23,7 +21,6 @@ template <class T, class C = T> class LiChao
         }
     };
 
-  private:
     // xs 是全部允许查询的横坐标，tr[p] 是线段树节点 p 保存的候选直线。
     vector<T> xs;
     vector<optional<Line>> tr;
@@ -57,7 +54,6 @@ template <class T, class C = T> class LiChao
         }
     }
 
-  public:
     LiChao(vector<T> xs) : xs(move(xs))
     {
         // xs 是所有可能查询的横坐标；排序去重并建立最小值李超树。

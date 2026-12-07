@@ -4,13 +4,12 @@
 using namespace std;
 #define int long long
 
-class TarjanTwoSAT
+struct TarjanTwoSAT
 {
     // n 是布尔变量数，g 是 2n 个文字构成的蕴含图。
     int n;
     vector<vector<int>> g;
 
-  public:
     TarjanTwoSAT(int n) : n(n), g(2 * n)
     {
         // n 是变量数；构造没有子句的 2-SAT，无返回值。

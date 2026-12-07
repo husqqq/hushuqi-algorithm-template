@@ -15,7 +15,7 @@ template <class T> struct Prefix2
     int n = 0, m = 0;    // n、m 是原矩阵行数与列数。
     vector<vector<T>> s; // s 是带额外零行零列的二维前缀和。
 
-    explicit Prefix2(const vector<vector<T>> &a)
+    Prefix2(const vector<vector<T>> &a)
     {
         // a 是规则原矩阵。
         n = a.size();
@@ -185,28 +185,19 @@ template <class T> T maxSubMat(const vector<vector<T>> &a)
 
 template <class T> struct GcdRanges
 {
-    using U = make_unsigned_t<T>;
+    using U = unsigned long long;
 
     vector<vector<pair<int, U>>> g; // g[r] 保存以 r 结尾的不同 GCD 及最小左端点。
 
     static U mag(T x)
     {
         // x 是原数组元素；返回不对最小负数取正值的无符号幅值。
-        auto u = (U)x;
-        if constexpr (is_signed_v<T>)
-        {
-            if (x < 0)
-            {
-                return (U)0 - u;
-            }
-        }
-        return u;
+        return x < 0 ? 0ULL - (U)x : (U)x;
     }
 
-    explicit GcdRanges(const vector<T> &a) : g(a.size())
+    GcdRanges(const vector<T> &a) : g(a.size())
     {
         // a 是用于预处理所有右端点 GCD 分段的原数组。
-        static_assert(is_integral_v<T>);
         vector<pair<int, U>> pre;
         for (int r = 0; r < (int)a.size(); r++)
         {

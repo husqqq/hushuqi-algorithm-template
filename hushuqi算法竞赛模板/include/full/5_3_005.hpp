@@ -4,7 +4,7 @@
 using namespace std;
 #define int long long
 
-class VertexBCC
+struct VertexBCC
 {
     int n, ti = 0; // 点数与 DFS 时间戳。
     vector<array<int, 2>> ed; // 每条边的两个端点。
@@ -63,7 +63,6 @@ class VertexBCC
         }
     }
 
-  public:
     VertexBCC(int n) : n(n), g(n), dfn(n), low(n), cut(n)
     {
         // n>=0 是点数；构造一张无边图。

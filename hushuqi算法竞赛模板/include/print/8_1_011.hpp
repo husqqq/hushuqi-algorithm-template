@@ -5,7 +5,7 @@
 using namespace std;
 #define int long long
 
-class QBinomPrime
+struct QBinomPrime
 {
     // p 是素数模，q 是规范到 [0,p) 的参数，d 是首个零 q-整数的位置；无零时 d=p。
     int p, q, d;
@@ -54,7 +54,6 @@ class QBinomPrime
         return mul(mul(cfac[n], cifac[k]), cifac[n - k]);
     }
 
-  public:
     QBinomPrime(int p, int q, int limit = -1) : p(p), q(q)
     {
         // p 是素数，q 是 q-二项式参数，limit 是最大查询 n；建立所需范围的 q-Lucas 表。

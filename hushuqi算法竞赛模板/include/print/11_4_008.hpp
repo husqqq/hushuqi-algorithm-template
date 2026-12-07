@@ -3,7 +3,12 @@
 #include "11_4_001.hpp"
 #include "11_1_003.hpp"
 
-using InvertObj = variant<Line<Real>, C>;
+struct InvertObj
+{
+    bool isLine = false;
+    Line<Real> line{};
+    C circle{};
+};
 
 optional<P> invert(P p, C c)
 {
@@ -27,10 +32,10 @@ InvertObj invertLine(Line<Real> l, C c)
     P d = h - c.o;
     if (sgn(norm(d)) == 0)
     {
-        return Line<Real>{c.o, c.o + v};
+        return InvertObj{true, Line<Real>{c.o, c.o + v}, {}};
     }
     P q = c.o + d * (c.r * c.r / norm(d));
-    return C{(c.o + q) / 2, abs(q - c.o) / 2};
+    return InvertObj{false, {}, C{(c.o + q) / 2, abs(q - c.o) / 2}};
 }
 
 optional<InvertObj> invertCircle(C x, C c)
@@ -49,9 +54,9 @@ optional<InvertObj> invertCircle(C x, C c)
     if (sgn(z) == 0)
     {
         P p = c.o + v * (k / (2 * d2));
-        return InvertObj{Line<Real>{p, p + rot(v)}};
+        return InvertObj{true, Line<Real>{p, p + rot(v)}, {}};
     }
-    return InvertObj{C{c.o + v * (k / z), k * x.r / fabsl(z)}};
+    return InvertObj{false, {}, C{c.o + v * (k / z), k * x.r / fabsl(z)}};
 }
 
 optional<C> apollonius(P a, P b, Real k)

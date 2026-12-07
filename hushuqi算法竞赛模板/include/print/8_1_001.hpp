@@ -4,12 +4,11 @@ using namespace std;
 #define int long long
 #include "1_1_008.hpp"
 
-template <class T> class Comb
+template <class T> struct Comb
 {
     // fac[i]、ifac[i] 分别保存 i! 与其乘法逆元。
     vector<T> fac{1}, ifac{1};
 
-  public:
     void init(int n)
     {
         // n 是要支持的最大上标；把阶乘表扩展到 n，无返回值。

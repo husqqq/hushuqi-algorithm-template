@@ -2,7 +2,7 @@
 using namespace std;
 #define int long long
 
-template <class T> class PerAffSeg
+template <class T> struct PerAffSeg
 {
     struct Node
     {
@@ -190,8 +190,7 @@ template <class T> class PerAffSeg
              + sum(t[p].r, m, r, ql, qr, mul, add);
     }
 
-  public:
-    explicit PerAffSeg(const vector<T> &a) : n((int)a.size()), one(T(1)), t(1)
+    PerAffSeg(const vector<T> &a) : n((int)a.size()), one(T(1)), t(1)
     {
         // a 是非空初始数组；T 需支持 0、1、加法、乘法、相等比较和由长度构造。
         assert(n > 0); // 调试检查，可删

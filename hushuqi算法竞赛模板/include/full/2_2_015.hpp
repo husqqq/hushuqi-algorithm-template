@@ -56,7 +56,7 @@ optional<Result> bound(const vector<int> &a, __int128 target, bool ceil = false)
     // ceil=true 求不小于 target 的最小子集和；返回和与下标，不存在时返回空。
     if (a.size() > 46)
     {
-        throw length_error("mitm::bound supports at most 46 elements");
+        return nullopt;
     }
     __int128 mn = 0, mx = 0;
     for (int i = 0; i < (int)a.size(); i++)
@@ -164,6 +164,7 @@ optional<Result> bound(const vector<int> &a, __int128 target, bool ceil = false)
 Result closest(const vector<int> &a, __int128 target)
 {
     // a 至多 46 个元素；返回与 target 绝对差最小的子集和及下标，两侧等距时取较小的和。
+    assert(a.size() <= 46); // 调试检查，可删
     auto lo = bound(a, target), hi = bound(a, target, true);
     if (!lo)
     {

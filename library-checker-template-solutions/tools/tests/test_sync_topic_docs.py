@@ -158,7 +158,7 @@ class TopicDependencyTest(unittest.TestCase):
         self.assertIn("[5.7.006 带权 Blossom](#57006)", blossom)
         self.assertIn("`int8_t`", subset)
         self.assertIn("共 $9$ 字节", subset)
-        self.assertIn("$144$、$36\\,\\mathrm{MiB}$", subset)
+        self.assertIn("$144$、 $36\\thinspace\\mathrm{MiB}$", subset)
 
         hopcroft = section("5.6.003")
         self.assertIn("同一轮的增广路不必等长", hopcroft)

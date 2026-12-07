@@ -4,14 +4,13 @@ using namespace std;
 
 #include "support/topic_common.hpp"
 
-class KthAncestor
+struct KthAncestor
 {
     // parent[k][u] 是 u 的 2^k 级祖先，越过根记 -1。
     vector<vector<int>> parent;
     // depth[u] 是 u 的深度。
     vector<int> depth;
 
-  public:
     KthAncestor(const vector<vector<int>> &tree, int root = 0) : depth(tree.size())
     {
         // tree 是非空树，root 是根。

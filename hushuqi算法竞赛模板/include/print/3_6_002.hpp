@@ -15,7 +15,6 @@ template <int W = 30> struct BinaryTrie
     BinaryTrie(int n = 0)
     {
         // n 是预计插入次数，只用于预留空间；W 是参与比较的二进制位数。
-        static_assert(1 <= W && W <= 64);
         if (n)
         {
             tr.reserve(n * (W + 1) + 2);
@@ -28,19 +27,6 @@ template <int W = 30> struct BinaryTrie
         // 新建全零节点并返回编号。
         tr.push_back({});
         return (int)tr.size() - 1;
-    }
-
-    bool valid(unsigned long long x) const
-    {
-        // x 是待操作整数；返回 x 是否能由 W 位无符号整数表示。
-        if constexpr (W == 64)
-        {
-            return true;
-        }
-        else
-        {
-            return x < ((unsigned long long)1 << W);
-        }
     }
 
     int size() const
@@ -66,7 +52,6 @@ template <int W = 30> struct BinaryTrie
     int count(unsigned long long x) const
     {
         // x 是待查询整数；返回 x 的出现次数。
-        assert(valid(x)); // 调试检查，可删
         int p = 1;
         for (int i = W - 1; i >= 0; i--)
         {
@@ -82,7 +67,7 @@ template <int W = 30> struct BinaryTrie
     void insert(unsigned long long x, int v = 1)
     {
         // x 是待插入整数，v 是一次插入的份数，必须为正。
-        assert(valid(x) && v > 0); // 调试检查，可删
+        assert(v > 0); // 调试检查，可删
         int p = 1;
         tr[p][2] += v;
         for (int i = W - 1; i >= 0; i--)
@@ -100,7 +85,7 @@ template <int W = 30> struct BinaryTrie
     unsigned long long maxXor(unsigned long long x) const
     {
         // x 是询问整数；返回集合中最大的 x xor y。
-        assert(valid(x) && !empty()); // 调试检查，可删
+        assert(!empty()); // 调试检查，可删
         int p = 1;
         unsigned long long ans = 0;
         for (int i = W - 1; i >= 0; i--)
@@ -126,7 +111,7 @@ template <int W = 30> struct BinaryTrie
     unsigned long long minXor(unsigned long long x) const
     {
         // x 是询问整数；返回集合中最小的 x xor y。
-        assert(valid(x) && !empty()); // 调试检查，可删
+        assert(!empty()); // 调试检查，可删
         int p = 1;
         unsigned long long ans = 0;
         for (int i = W - 1; i >= 0; i--)
@@ -152,7 +137,7 @@ template <int W = 30> struct BinaryTrie
     unsigned long long kthXor(unsigned long long x, int k) const
     {
         // x 是询问整数，k 从 0 开始；返回第 k 小的 x xor y。
-        assert(valid(x) && 0 <= k && k < size()); // 调试检查，可删
+        assert(0 <= k && k < size()); // 调试检查，可删
         int p = 1;
         unsigned long long ans = 0;
         for (int i = W - 1; i >= 0; i--)
@@ -183,13 +168,9 @@ template <int W = 30> struct BinaryTrie
     int countXorLess(unsigned long long x, unsigned long long k) const
     {
         // x、k 是询问参数；返回满足 (x xor y) < k 的元素个数。
-        assert(valid(x)); // 调试检查，可删
-        if constexpr (W < 64)
+        if (W < 64 && (k >> (W - 1)) >= 2)
         {
-            if (k >= ((unsigned long long)1 << W))
-            {
-                return size();
-            }
+            return size();
         }
         int p = 1, ans = 0;
         for (int i = W - 1; i >= 0 && p; i--)

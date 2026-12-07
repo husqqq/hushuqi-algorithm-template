@@ -32,7 +32,6 @@ template <class T, class C = T> struct PerLiChao
     PerLiChao(T lo, T hi) : lo(lo), hi(hi)
     {
         // lo、hi 定义非空整数半开区间；初始空版本根为 -1。
-        static_assert(is_integral_v<T> && is_signed_v<T>);
         assert(lo < hi); // 调试检查，可删
     }
 

@@ -17,13 +17,13 @@ inline vector<int> dom3(vector<Point3> points)
     {
         coord.push_back(point[2]);
     }
-    ranges::sort(coord);
+    sort(coord.begin(), coord.end());
     coord.erase(unique(coord.begin(), coord.end()), coord.end());
-    ranges::sort(points,
-                 [](const Point3 &a, const Point3 &b)
-                 {
-                     return tie(a[0], a[1], a[2]) < tie(b[0], b[1], b[2]);
-                 });
+    sort(points.begin(), points.end(),
+         [](const Point3 &a, const Point3 &b)
+         {
+             return tie(a[0], a[1], a[2]) < tie(b[0], b[1], b[2]);
+         });
     struct Node
     {
         // x、y 是原坐标，z 是离散编号，weight 是该坐标的重复点数。
@@ -66,15 +66,15 @@ inline vector<int> dom3(vector<Point3> points)
         }
         return res;
     };
-    function<void(int, int)> cdq = [&](int left, int right)
+    auto cdq = [&](auto &&self, int left, int right) -> void
     {
         if (right - left <= 1)
         {
             return;
         }
         int middle = midpoint(left, right);
-        cdq(left, middle);
-        cdq(middle, right);
+        self(self, left, middle);
+        self(self, middle, right);
         int i = left, j = middle, output = left;
         while (j < right)
         {
@@ -97,7 +97,7 @@ inline vector<int> dom3(vector<Point3> points)
         }
         copy(buffer.begin() + left, buffer.begin() + right, order.begin() + left);
     };
-    cdq(0, nodes.size());
+    cdq(cdq, 0, nodes.size());
     for (auto &node : nodes)
     {
         for (int id : node.ids)
